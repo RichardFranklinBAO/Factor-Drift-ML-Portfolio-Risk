@@ -1,6 +1,6 @@
 # Scientific and Mathematical Consistency Review
 
-**Scope:** pre-GitHub private research release candidate; latest Apple Silicon aggregate evidence and the current manuscript. This audit is **not** a formal proof that all algorithms, assumptions or equations are error-free, nor an external reproduction.
+**Scope:** current research manuscript, model specifications, and aggregate results from the documented Mac execution. This audit is **not** a formal proof that all algorithms, assumptions or equations are error-free, nor an external reproduction.
 
 ## Checks passed on supplied Mac results
 
@@ -15,7 +15,7 @@
 - The PCA factor gate triggers in seven months in four clusters, and March 2020 accounts for 95.5273% of its **signed net** full-period extra Gaussian loss, not all positive or absolute losses.
 - The TreeSHAP strict absolute 1e-10 screen has exceptions; the documented float32 backward-error allowance is separate and must not be represented as passing the stricter threshold.
 
-## Fixes made in the present publication candidate
+## Reference, figure, and mathematical consistency checks
 
 1. DOI for Barigozzi & Trapani (2020) is complete and linked (`10.1016/j.spa.2020.03.003`).
 2. Lundberg & Lee (2017), the foundational SHAP reference, is included in the text and bibliography.
@@ -34,4 +34,4 @@
 - Cross-machine bitwise numerical identity of XGBoost or SHAP outputs.
 - Completion of third-party copyright/redistribution and authorship/AI-use disclosures.
 
-**Decision:** sufficient internal arithmetic and source verification for an **author-review / Private GitHub candidate**. Public release or journal submission needs additional author, rights, and independent-scientific checks.
+**Assessment:** internal arithmetic and source checks support continued review of this **independent, exploratory research project**. Public release or journal submission needs additional author, rights, and independent-scientific checks.
