@@ -1,1 +1,1 @@
-"""RELEASE.3 rights-minimized public release verification tools."""
+"""Private-workspace scientific data and source integrity checks."""
