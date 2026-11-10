@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate linear-model scores using the approved historical feature panel.
+"""Validate linear-model scores using the fixed research feature panel.
 
 This internal helper checks source identity, feature timing, and the fixed
 Ridge/HAR validation schedule. It uses a temporary output directory and does
@@ -71,7 +71,7 @@ def main():
         cfg_path = root/'configs/nonlinear/LINEAR_MODEL_CONFIGS.json'
         original = json.loads(cfg_path.read_text())
         if original.get('data_source_sha256') != LINUX_PANEL_SHA:
-            raise ValueError('Original LINEAR config frozen Linux anchor missing/modified')
+            raise ValueError('Configured LINEAR feature-panel reference SHA256 differs')
         import pandas as pd
         import numpy as np
         import sklearn
@@ -84,7 +84,7 @@ def main():
             t = Path(tmp)
             local = dict(original)
             # Only the input-content identity in an EPHEMERAL configuration is replaced.
-            # Original protocol and model source code are not modified.
+            # Keep the configured model and method files untouched; adjust input identity only in this temporary check.
             local['data_source_sha256'] = paths['FEATURE_ML_PANEL.csv']
             patch = t/'LINEAR_MAC_SHA_DIAGNOSTIC_ONLY.json'
             patch.write_text(json.dumps(local, indent=2)+'\n')
