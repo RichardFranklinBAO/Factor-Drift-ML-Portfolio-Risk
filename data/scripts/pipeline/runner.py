@@ -131,7 +131,7 @@ def run_main(argv=None):
         state['completed_utc']=datetime.now(timezone.utc).isoformat()
         write(state_file,state)
         print('\nALL EIGHT STEPS COMPLETE — Mac computations, results and figures exported.',flush=True)
-        print('Upload THIS aggregate-results ZIP to ChatGPT:',final['bundle'],flush=True)
+        print('Research results and figures bundle for review:',final['bundle'],flush=True)
         print('Do NOT publish the private research run directory or source-derived NPY/CSV.',flush=True)
     else:
         print('Requested step(s) complete. Use --resume to continue.',flush=True)
