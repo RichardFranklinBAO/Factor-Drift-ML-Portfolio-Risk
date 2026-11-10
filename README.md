@@ -55,11 +55,15 @@ python data/run_pipeline.py \
 
 ## 3. Project Results
 
-The retrospective 2018–2025 evaluation covers **96 months and 2,011 trading days**. Among 14 covariance-forecasting methods, HAR-style models have the lowest observed average daily 25-dimensional Gaussian quasi-score (about **−242.147**), while the simple covariance baselines remain competitive. The binary PCA drift-update rule does not consistently outperform strong benchmarks.
+**Factor-Drift Evaluation.** The PCA-based factor-drift analysis compared nine covariance estimators over 2018–2025. The drift-triggered model-switching rules did not consistently improve multivariate Gaussian risk scores relative to established benchmarks such as Ledoit–Wolf covariance estimation and long-history PCA with EWMA risk estimates.
 
-A key negative finding is a model-reliability failure: **seven nonpositive raw marginal-variance predictions**—three from Ridge-FullA in June 2020 and four from XGB-A across October 2022 and April 2023—are mapped to a pre-specified small positive floor. Their resulting near-singular covariance directions lead to extreme Gaussian penalties, even though the realized volatility of constrained minimum-variance portfolios changes far less dramatically. This illustrates why marginal prediction fit, full covariance quality, and portfolio performance are distinct objectives.
+**Risk Forecasting Performance.** In a separate evaluation of 14 covariance-forecasting methods across **96 months and 2,011 trading days**, HAR-OLS and HAR-Ridge achieved the lowest observed average daily 25-dimensional Gaussian quasi-score (approximately **−242.147**). More flexible machine-learning models did not consistently outperform simpler statistical benchmarks.
 
-These results are **descriptive and exploratory**, not evidence of prospective superiority, a causal economic regime shift, or implementable trading alpha. [Figures and summary tables](paper/) accompany the full paper.
+**Model Reliability and Portfolio Implications.** A notable finding was the occurrence of **seven negative raw marginal-risk predictions**: three from Ridge-FullA in June 2020, one from XGB-A in October 2022, and three from XGB-A in April 2023. These predictions were retained and mapped to a pre-specified positive variance floor of \(10^{-10}\). The resulting covariance forecasts produced extreme Gaussian scoring penalties. However, the realized volatility of constrained minimum-variance portfolios changed much less dramatically.
+
+This highlights an important distinction between **marginal risk prediction, full covariance forecast quality, and portfolio-level outcomes**. Improvements or failures under one evaluation metric do not necessarily translate proportionately into another.
+
+**Research Scope.** These findings are retrospective and exploratory. They do not establish prospective forecasting superiority, causal changes in economic factor structures, or implementable trading alpha. The complete results, figures, and robustness diagnostics are documented in the [Working Paper](paper/working_paper.pdf) and [Supplementary Appendix](paper/supplementary_appendix.pdf).
 
 ## 4. Limitations and Future Directions
 
