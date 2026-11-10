@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Isolated native-Mac RISK risk evaluation of an already audited FORECAST private run.
+"""Score forecasts and evaluate constrained portfolio decisions.
 
-DOES NOT refit, retune, use Docker, edit the research checkout, or push GitHub.
-Preserves the scientific RISK scoring, optimizer, bootstrap and independent audit;
-adapts only private input file identities and flags all actually observed floor months.
-All reports in this mode are exploratory and do NOT certify Linux reproduction.
-"""
+Uses completed monthly forecasts to compute marginal and multivariate risk
+scores, constrained minimum-variance portfolio results, and bootstrap summaries.
+Retains every observed nonpositive raw variance prediction and records its
+contribution to reported scoring anomalies."""
 from __future__ import annotations
 
 import argparse

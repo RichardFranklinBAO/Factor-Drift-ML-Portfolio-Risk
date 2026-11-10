@@ -1,12 +1,9 @@
-"""STEP 01 — Data loading, integrity checks and descriptive quality audit.
+"""STEP 01 — Data preparation and quality summary.
 
-Input:  Frozen Kenneth French daily FF25 ZIP (percent returns).
-Process: Check source identity, Python packages, 69 tracked research files,
-         parse percent -> decimal returns and report descriptive statistics.
-Output:  reports/step01_data_validation.json, step01_data_profile.json,
-         step01_data_quality_by_portfolio.csv, step01_data_quality_by_period.csv.
-Safety:  NO deletion of extreme returns, imputation, winsorization, or scaling.
-"""
+Inputs: FF25 daily return archive.
+Process: Verify data identity, parse returns, and summarize missing values,
+         volatility, and extreme observations without altering the sample.
+Outputs: Data-quality tables and reproducible input records."""
 from __future__ import annotations
 
 import json

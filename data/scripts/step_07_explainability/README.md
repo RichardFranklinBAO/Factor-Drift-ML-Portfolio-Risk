@@ -1,13 +1,15 @@
-# Step 07 — TreeSHAP and anomaly explanation
+# Step 07: Explain model predictions
 
-**Purpose:** Refits 56 frozen model-year combinations, reconciles 16,800 FORECAST forecasts, explains RF/XGB, and handles HistGB separately.
+**What this step does:** Reconstruct fitted predictions and summarize TreeSHAP, sensitivities and unstable variance cases.
 
-**What this step deliberately does not do:** HistGB is NOT SHAP; SHAP is not causal; preserves actual Mac event months and float32 tolerance caveat.
+**Input:** Fitted models, risk scores and flagged forecast cases.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** Feature attributions and risk-event explanations.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `step07_explainability_evidence.zip and step07_explainability.json`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

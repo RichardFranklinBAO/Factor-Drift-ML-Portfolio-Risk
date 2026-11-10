@@ -1,12 +1,10 @@
-"""STEP 04 — Validate and select machine-learning hyperparameters.
+"""STEP 04 — Select statistical and machine-learning models.
 
-Input:  Step 03 portfolio-month panel and official source ZIP.
-Process: Ridge/linear grid (LINEAR), then RF/HistGB/XGBoost A grid and B evaluation
-         (TREE) using 2012–2017 validation only. Annual refits use past labels.
-Output:  Selected parameters, candidate scores, private forecasts, deviation log.
-Safety:  Same selected hyperparameters as frozen research; XGB Mac/Linux numeric
-         differences are disclosed, not called an exact reproduction.
-"""
+Inputs: Historical feature panels and the pre-evaluation validation period.
+Process: Compare Ridge, Random Forest, HistGradientBoosting and XGBoost
+         hyperparameters on 2012–2017 observations only.
+Outputs: Selected model settings and validation summaries.
+Note: Evaluation-period outcomes do not affect parameter selection."""
 from __future__ import annotations
 import sys
 from scripts.pipeline.common import call, need, paths, read, report_status, write
@@ -20,7 +18,7 @@ def run(context):
     # A. Linear-model tuning: verify ten LINEAR candidates against historical scores.
     feature_audit = reports / "step03_feature_source_audit.json"
     linear_models_report = reports / "step04_linear_models_validation.json"
-    call([sys.executable, root / "scripts/step_04_ml_tuning/audit_linear_validation.py",
+    call([sys.executable, root / "scripts/step_04_ml_tuning/internal/check_linear_validation.py",
           "--root", root, "--source", source, "--feature-audit", feature_audit,
           "--out", linear_models_report], cwd=root)
     report_status(linear_models_report, "PASS_LINEAR_MAC_NUMERIC_DIAGNOSTIC_ONLY")
@@ -29,7 +27,7 @@ def run(context):
     tree_models_report = reports / "step04_tree_models_platform_comparison.json"
     tree_models_log = reports / "step04_tree_models_training.log"
     private_predictions = run_dir / "private/step04_linear_models_tree_models_predictions.zip"
-    call([sys.executable, root / "scripts/step_04_ml_tuning/audit_nonlinear_validation.py",
+    call([sys.executable, root / "scripts/step_04_ml_tuning/internal/check_tree_validation.py",
           "--root", root, "--source", source,
           "--feature-audit", feature_audit, "--linear_models-gate", linear_models_report,
           "--out", tree_models_report, "--log", tree_models_log,

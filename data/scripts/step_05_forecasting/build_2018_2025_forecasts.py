@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
-"""Project B+C — native macOS FORECAST continuation, no Docker and no GitHub writes.
+"""Build monthly risk forecasts using the selected historical models.
 
-Purpose: continue AFTER accepted and explicitly disclosed XGBoost Mac/Linux validation
-score differences. Runs ORIGINAL src.nonlinear.forecasting.construct source code with a TEMP
-copy of FORECAST lock that changes only hashed input identities (Mac panel / freshly
-produced LINEAR and TREE selected-parameter CSV byte hashes). No hyperparameter tuning,
-model logic edits, source config edits, outcome scoring, or 2026 data ingestion.
-
-Produces PRIVATE 2018–2025 FF25-derived forecasts and matrices outside the GitHub
-checkout. This is a macOS-local research replication, not frozen Linux identity.
-"""
+Reads a validated feature panel and fixed model settings, constructs the
+private 2018–2025 forecasts, and prepares covariance-matrix inputs for scoring.
+Input identity hashes are updated only in temporary working copies; research
+methods, model parameters, and original source files are left unchanged."""
 from __future__ import annotations
 import argparse
 import hashlib

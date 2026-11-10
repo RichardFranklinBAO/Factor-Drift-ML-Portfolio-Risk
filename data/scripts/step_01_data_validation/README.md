@@ -1,13 +1,15 @@
-# Step 01 — Data integrity & descriptive QA
+# Step 01: Load and describe returns
 
-**Purpose:** Verifies raw source identity, 69 tracked research files and software versions. Parses percent-to-decimal returns. Produces per-portfolio daily standard deviations, annualized descriptive volatility, quantiles, missingness and extreme-return counts.
+**What this step does:** Verify the exact FF25 data archive, convert percent to decimal and summarize missingness, dispersion and extreme returns.
 
-**What this step deliberately does not do:** No imputation, no winsorization, no removing 2020 crash days, and NO global z-score scaling.
+**Input:** FF25 daily archive.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** Data quality summaries and version consistency.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `step01_data_validation.json, step01_data_profile.json, step01_data_quality_by_portfolio.csv, step01_data_quality_by_period.csv`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

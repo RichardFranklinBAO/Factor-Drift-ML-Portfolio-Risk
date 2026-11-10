@@ -1,13 +1,15 @@
-# Step 05 — Annual refits and covariance forecasts
+# Step 05: Forecast monthly asset risk
 
-**Purpose:** Uses frozen selected parameters for annual refits and monthly 2018–2025 variance predictions; builds past-only 25D covariance matrices.
+**What this step does:** Apply fixed model choices with yearly expanding-window refits to forecast 2018–2025 portfolio risks.
 
-**What this step deliberately does not do:** No validation/test re-tuning, no replacing negative predictions without an explicit floor audit.
+**Input:** Historical predictors and selected models.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** 12 marginal prediction sets and full forecast covariance matrices.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `step05_forecast_construction.json, private 28,800-row forecast file and covariance arrays`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

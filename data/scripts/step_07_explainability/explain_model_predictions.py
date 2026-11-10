@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Private Mac EXPLAIN replay and machine-audited exploratory explainability.
+"""Explain fitted model forecasts and investigate observed failure months.
 
-Source model/TreeSHAP code stays byte-identical. This runner merely authorizes
-locally authenticated Mac input SHA256 and replaces the historically fixed
-2-event-month *reporting* with all 3 Mac-observed event months. No tuning,
-GitHub changes, Docker, result overwrites, or 2026 evaluation.
-"""
+Reconstructs annual model fits, checks predictions against saved forecasts,
+computes supported TreeSHAP/sensitivity outputs, and reports all observed
+nonpositive raw-variance events. No model settings or research outputs are
+changed by this explanatory stage."""
 from __future__ import annotations
 import argparse
 from collections import Counter

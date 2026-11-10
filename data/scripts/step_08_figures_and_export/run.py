@@ -1,12 +1,8 @@
-"""STEP 08 — Export new Mac results, figures and reproducibility evidence.
+"""STEP 08 — Export paper tables, figures, and run evidence.
 
-Input:  Audited risk scores and explanation output from one local run.
-Process: Build 14-model Gaussian/GMVP comparisons, bootstrap tables, event
-         figures and TreeSHAP summaries, without cross-edition comparisons.
-Output:  MAC_PAPER_RESULTS_AND_FIGURES_FOR_REVIEW.zip and paper_inputs/.
-Safety:  No external data/private granular prediction files in final review ZIP;
-         no automatic paper text claims or raw outcome redistribution.
-"""
+Inputs: Completed forecast evaluation and explanation results.
+Process: Assemble model comparison tables, graphics and a compact evidence ZIP.
+Outputs: Paper-ready figures, tables and reproducibility summary."""
 from __future__ import annotations
 from pathlib import Path
 import csv,hashlib,io,json,sys,zipfile

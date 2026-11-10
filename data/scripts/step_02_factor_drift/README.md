@@ -1,13 +1,15 @@
-# Step 02 — PCA, factor-drift and classical risk baselines
+# Step 02: Estimate factor structure
 
-**Purpose:** Executes original baseline, PCA, drift detection, simulation, historical comparisons, GMVP and robustness modules.
+**What this step does:** Fit covariance benchmarks, estimate short/long PCA spaces, analyze drift decisions and portfolio implications.
 
-**What this step deliberately does not do:** No new factor definition and no refitting to improve retrospective scores.
+**Input:** Verified historical returns.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** Covariance comparisons, drift indicators and baseline figures.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `outputs/tables, outputs/figures, step02_factor_drift.json`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

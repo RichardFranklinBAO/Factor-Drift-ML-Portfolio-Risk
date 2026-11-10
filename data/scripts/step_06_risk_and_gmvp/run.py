@@ -1,12 +1,10 @@
-"""STEP 06 — Evaluate forecast risk and portfolio economic performance.
+"""STEP 06 — Evaluate forecast accuracy and portfolio outcomes.
 
-Input:  Step 05 Mac-native covariance forecasts and historical realized returns.
-Process: Evaluate 14-model Gaussian covariance loss, marginal-variance scores,
-         constrained GMVP risk/turnover, exploratory bootstrap, and audit raw
-         non-positive variance forecasts (never erase failed cases).
-Output:  Private RISK score tables, integrity checks and evidence ZIP.
-Note:    Does NOT re-train ML models or alter frozen prediction floors.
-"""
+Inputs: Predicted covariance matrices and realized FF25 returns.
+Process: Score marginal and multivariate risk, calculate constrained
+         minimum-variance portfolios, and summarize bootstrap uncertainty.
+Outputs: Model comparisons, portfolio statistics, and numerical diagnostics.
+Note: Retain and report nonpositive raw variance forecasts."""
 import sys
 from scripts.pipeline.common import call, paths, report_status
 
@@ -20,7 +18,7 @@ def run(context):
     log = reports / "step06_risk_scoring.log"
     evidence = reports / "step06_risk_evidence.zip"
 
-    scorer = root / "scripts/step_06_risk_and_gmvp/score_and_audit.py"
+    scorer = root / "scripts/step_06_risk_and_gmvp/evaluate_risk_and_portfolios.py"
     call([sys.executable, scorer, "--root", root,
           "--source", settings["source"],
           "--forecasting-report", reports / "step05_forecast_construction.json",

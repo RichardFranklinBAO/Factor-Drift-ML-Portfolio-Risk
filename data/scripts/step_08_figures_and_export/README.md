@@ -1,11 +1,15 @@
-# Step 08 — Results, figures and research evidence
+# Step 08: Export reproducible research results
 
-**Purpose:** collect independently audited risk scores, portfolio outcomes, factor drift diagnostics and explanatory results from this execution; export current tables and figures for the manuscript.
+**What this step does:** Collect model tables, portfolio comparisons and figures into one research evidence package.
 
-**Input:** successful Steps 01–07 and approved aggregate audit files.
+**Input:** Completed research stages.
 
-**Process:** check the 14-model risk comparison, make new plots directly from the same run, and package only aggregate outputs.
+**Output:** Paper-ready CSVs, plots and aggregate evidence ZIP.
 
-**Output:** `MAC_PAPER_RESULTS_AND_FIGURES_FOR_REVIEW.zip` under the private run directory.
+## Reading the code
 
-This stage never replaces scientific model predictions, estimates parameters, or automatically rewrites manuscript claims.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
+
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

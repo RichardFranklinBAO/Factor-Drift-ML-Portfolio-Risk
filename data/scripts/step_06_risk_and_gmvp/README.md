@@ -1,13 +1,15 @@
-# Step 06 — Gaussian scoring, constrained GMVP, uncertainty
+# Step 06: Evaluate risk and portfolios
 
-**Purpose:** Scores 14 covariance models, 12 marginal models, GMVP portfolios, bootstrap comparisons and observed floor events.
+**What this step does:** Compute Gaussian scores, evaluate constrained minimum-variance portfolios and quantify uncertainty.
 
-**What this step deliberately does not do:** No ML re-training or censoring of failure months.
+**Input:** Forecast covariance matrices and realized returns.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** 14-model scores, GMVP statistics, exploratory intervals and loss decompositions.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `step06_risk_evidence.zip and step06_risk_scoring.json`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

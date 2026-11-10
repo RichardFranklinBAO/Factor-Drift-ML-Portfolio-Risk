@@ -1,13 +1,15 @@
-# Step 03 — Feature engineering and no-look-ahead audit
+# Step 03: Build leakage-safe ML features
 
-**Purpose:** Converts past FF25 daily returns to rolling squared returns, EWMA, downside and PCA-drift predictors; next-month squared returns form labels.
+**What this step does:** Construct past-only rolling risk, downside, EWMA and factor-drift features; define next-month squared-return labels.
 
-**What this step deliberately does not do:** Features are not arbitrary raw prices; target squared-return mean is not sample standard deviation.
+**Input:** Historical returns and past PCA diagnostics.
 
-**Entry point:** `run.py` (called by `python data/run_pipeline.py --source <FF25 ZIP>` from repository root).
+**Output:** Monthly feature panel, A/B variants and feature-source consistency.
 
-**Main inputs:** Frozen FF25 source; verified output from prior step(s).
+## Reading the code
 
-**Outputs:** `FEATURE_ML_PANEL.csv, FEATURE_FEATURES_A/B.csv, step03_feature_source_audit.json`. Large derived research files stay in the private run directory, never in the publishable source ZIP.
+1. Start with [`run.py`](run.py) for the sequence of operations.
+2. See `methods/` for the mathematical implementations and `settings/` for fixed model parameters, where available.
+3. `internal/` contains supporting checks and reference records. It is not a separate experiment.
 
-**How to understand the code:** Read the 5-line module docstring at the top of `run.py`, then follow the numbered comments. Read this step's `methods/` directory for the mathematical implementations and `settings/` for fixed parameters (when present). At execution, the one-command runner stages these exact source files in a private workspace with the module paths expected by the numerical code.
+**How to run:** Use the single project-level `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`. You do not need to run individual files or internal checks manually.

@@ -1,30 +1,33 @@
 # When Is Factor Drift Informative?
 ### Machine Learning and Dynamic Factor Models for Portfolio Risk Forecasting
 
-**Independent academic research project · Early-stage empirical finance study · Working paper (not peer reviewed)**
+**Independent academic research project · Early-stage empirical finance research · Working paper (not peer reviewed)**
 
 ## 1. What Is the Research Question?
 
-**Can changes in estimated factor structure provide useful information for portfolio risk forecasting and risk-based investment decisions?** This is an independent, early-stage academic research project examining when PCA factor-space drift helps forecast future risk, whether nonlinear machine learning adds value beyond established methods, and how forecasting errors affect covariance matrices and minimum-variance portfolio decisions.
+**Can changes in estimated factor structure help forecast portfolio risk and improve risk-based allocation decisions?** This independent, early-stage academic project investigates when PCA factor-space drift contains useful information beyond established covariance and volatility models, and when additional machine-learning flexibility can instead make forecasts fragile.
 
-The study uses 25 Kenneth French size-by-book-to-market research portfolios. It connects **factor-drift diagnostics, next-month marginal risk prediction, full-covariance scoring, and portfolio evaluation**. The aim is to learn when more adaptive models help—and when complexity produces fragile forecasts. The findings are retrospective and exploratory, not peer reviewed or evidence of a tradable alpha strategy.
+The study uses 25 Kenneth French size-by-book-to-market research portfolios. It links three levels of analysis: **factor-drift diagnostics**, **next-month risk forecasting**, and **portfolio decisions based on predicted covariance matrices**. The goal is to evaluate the economic usefulness of these connections, including findings that do *not* favor more complex models. This is ongoing, retrospective research—not a completed theory contribution, peer-reviewed result, or verified trading strategy.
 
 ## 2. What I Did
 
-I developed and executed an eight-step empirical research workflow spanning the research question, data processing, statistical modeling, machine learning, financial evaluation, interpretation, and reproducible reporting.
+I designed, implemented, and reviewed an **eight-step research workflow** that connects financial questions with statistical modeling, reproducible computation, and economic evaluation. The project demonstrates the following research activities:
 
-| Research activity | Work performed |
-| --- | --- |
-| Data preparation | Parsed FF25 daily returns, summarized data quality, and enforced chronological information cutoffs |
-| Statistical analysis | Compared short- and long-history PCA, factor-space drift indicators, and covariance benchmarks including Ledoit–Wolf |
-| Machine learning | Built lagged volatility and drift features; trained HAR/Ridge, Random Forest, HistGradientBoosting, and XGBoost; evaluated fixed hyperparameter grids on 2012–2017 validation data |
-| Financial applications | Constructed covariance forecasts; compared 25-dimensional Gaussian loss and constrained global-minimum-variance portfolio outcomes |
-| Interpretation | Investigated numerical forecast failures, performed exploratory block bootstrap comparisons, TreeSHAP, and feature-sensitivity analysis |
-| Reproducible research | Organized a documented, one-command Python workflow producing paper-ready tables and figures |
+| Research activity | Methods and implementation |
+|---|---|
+| Research design | Formulated comparisons between short- and long-window PCA factor spaces, drift-triggered updates, and drift features in forecasting models |
+| Data preparation | Parsed historical FF25 daily returns, checked data integrity and temporal availability, and reported descriptive risk statistics |
+| Statistical modeling | Estimated PCA and Ledoit–Wolf covariance benchmarks, factor-drift metrics, HAR-style regression, and Ridge baselines |
+| Machine learning | Built lagged risk features; compared Random Forest, HistGradientBoosting, and XGBoost; selected hyperparameters using 2012–2017 validation observations |
+| Financial evaluation | Constructed positive-diagonal covariance forecasts with a common historical correlation estimator; evaluated 25-dimensional Gaussian scores and constrained minimum-variance portfolios |
+| Research diagnosis | Investigated nonpositive raw variance forecasts, numerical conditioning, model robustness, exploratory bootstrap intervals, TreeSHAP, and feature sensitivity |
+| Reproducibility | Organized a one-command Python pipeline with stage-level documentation, deterministic settings, automated integrity checks, and paper-ready tables/figures |
 
-The [Working Paper](paper/working_paper.pdf) and [Supplementary Appendix](paper/supplementary_appendix.pdf) describe the methods and results. The executable code is organized in eight steps under [data/scripts/](data/scripts/). Each step has a README and a `run.py`; mathematical implementations are in `methods/` and supporting numerical checks are under `internal/`.
+### Code, paper, and reproduction
 
-**Run on a Mac with Python 3.13**, from the repository root:
+The [Working Paper](paper/working_paper.pdf) and [Supplementary Appendix](paper/supplementary_appendix.pdf) explain the methodology and report results. The computational work is organized in [`data/scripts/`](data/scripts/) as eight numbered research steps. Each step has a short README and a readable `run.py`; core implementations live in `methods/`, while essential supporting checks are grouped in `internal/`. Start with the [pipeline guide](data/README.md).
+
+From the repository root on a Mac with Python 3.13:
 
 ```bash
 python3.13 -m venv .venv
@@ -36,24 +39,24 @@ python data/run_pipeline.py \
   --run-dir ~/Downloads/Factor_Drift_Research_Run
 ```
 
-**Data prerequisite:** Full empirical reproduction requires the exact archived Kenneth French FF25 daily ZIP (SHA256: `820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276`). The raw archive and full-resolution derived forecasts are not redistributed. A later public data vintage may differ. See [the pipeline guide](data/README.md).
+**Data prerequisite:** The research uses a specific archived Kenneth French FF25 daily CSV ZIP with SHA256 `820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276`. Raw data are not redistributed. A newer download may differ and therefore fail the source check. Full-resolution derived outputs are written outside the repository. The pipeline cannot reproduce the reported empirical tables without the matching input archive.
 
 ## 3. Project Results
 
-The retrospective evaluation covers **2018–2025 (96 months; 2,011 trading days)** and compares **14 covariance forecasting methods**. HAR-style forecasts obtain the lowest observed mean daily 25-dimensional Gaussian quasi-score (about **−242.147**); the binary PCA drift-update rule does not consistently improve upon strong conventional benchmarks.
+The retrospective 2018–2025 evaluation covers **96 months and 2,011 trading days**. Among 14 covariance-forecasting methods, HAR-style models have the lowest observed average daily 25-dimensional Gaussian quasi-score (about **−242.147**), while the simple covariance baselines remain competitive. The binary PCA drift-update rule does not consistently outperform strong benchmarks.
 
-An informative adverse result is that **seven nonpositive raw marginal-variance predictions**—three Ridge-FullA events in June 2020 and four XGB-A events in October 2022 and April 2023—trigger the pre-specified small positive variance floor. The resulting extreme multivariate Gaussian penalties do not translate proportionally into realized volatility for constrained minimum-variance portfolios. This highlights the distinction between marginal prediction accuracy, full covariance reliability, and portfolio decisions.
+A key negative finding is a model-reliability failure: **seven nonpositive raw marginal-variance predictions**—three from Ridge-FullA in June 2020 and four from XGB-A across October 2022 and April 2023—are mapped to a pre-specified small positive floor. Their resulting near-singular covariance directions lead to extreme Gaussian penalties, even though the realized volatility of constrained minimum-variance portfolios changes far less dramatically. This illustrates why marginal prediction fit, full covariance quality, and portfolio performance are distinct objectives.
 
-The comparisons are descriptive; they do not demonstrate prospective superiority, causal factor breaks, or investable trading returns. The paper reports negative results rather than omitting them.
+These results are **descriptive and exploratory**, not evidence of prospective superiority, a causal economic regime shift, or implementable trading alpha. [Figures and summary tables](paper/) accompany the full paper.
 
 ## 4. Limitations and Future Directions
 
-**This project remains at an early stage.** The present results are mixed, and important improvements remain for future investigation—not accomplishments already demonstrated:
+The project is **still at an early stage**. Several improvements could strengthen its scientific credibility and practical usefulness; none of the following extensions has been completed or established as superior:
 
-- **Broader hyperparameter search:** Test richer but strictly time-ordered tuning protocols without selecting models on the evaluation period.
-- **Additional ML methods:** Explore probabilistic, temporal and regime-aware forecasting models while maintaining strong, interpretable baselines.
-- **More robust risk forecasts:** Investigate positive-by-construction variance models, covariance conditioning, and sensitivity to near-zero risk predictions.
-- **Independent evaluation:** Test additional asset universes, genuinely unexamined dates and, when possible, point-in-time data vintages.
-- **Stronger inference and economic realism:** Consider model-refitted uncertainty, multiple-comparison adjustments, allocation constraints, turnover, and trading frictions.
+- **More systematic tuning:** Current hyperparameter grids are intentionally modest. Future work could examine broader and more structured search spaces using strictly time-ordered validation, without optimizing on the retrospective evaluation outcomes.
+- **Additional modeling approaches:** Compare more sophisticated probabilistic, regime-aware, and temporal machine-learning methods against transparent linear and covariance baselines, rather than assuming model complexity will help.
+- **Positive-by-construction risk forecasts:** Investigate log-variance or other nonnegative parameterizations, covariance conditioning and calibration, and how rare forecast failures propagate into multivariate risk scores and allocations.
+- **Stronger external validity:** Test genuinely new periods or independent asset universes and, where possible, point-in-time data vintages. The current 2018–2025 results were accessible during research development and are not an untouched prospective holdout.
+- **More rigorous uncertainty and economic realism:** Extend model-refitted inference, sensitivity to multiple comparisons, realistic transaction costs, portfolio constraints, and robustness across market conditions.
 
-These extensions aim to make the analysis **more rigorous, robust, and economically informative**. They do not guarantee better numerical results. The research uses constructed style portfolios, and the 2018–2025 period was available during study development. Interpretability results are descriptive, not causal. The author remains responsible for scientific interpretation, rights and appropriate disclosure of AI-assisted work.
+The aim is to produce **more rigorous and robust evidence**, not to guarantee better performance or hide negative findings. The study uses constructed research portfolios, not directly executable security-level positions; interpretability is descriptive rather than causal. The author is responsible for the research claims, third-party data rights, and any required disclosure of AI-assisted research and writing.

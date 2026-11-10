@@ -1,13 +1,10 @@
-#!/usr/bin/env python3
-"""Read-only Mac/Linux portability audit without an RELEASE.1 backup.
+"""Validate that monthly features use correctly dated FF25 history.
 
-Uses locally available *exact-vintage* FF25 ZIP; never uploads, writes, or
-redistributes FF25 observations. It verifies frozen code hashes and reproduces
-all 7,800 rows using the locked panel builder, with a second independent
-computation of target and eight numerical A features.
-
-IMPORTANT: this is NOT a Linux-frozen-FEATURE rowwise equivalence test, nor a release
-certificate or permission to bypass any LINEAR/TREE locked hash.
+Input:  Official archived FF25 returns and the generated feature panel.
+Process: Independently recompute the next-month target and lagged features;
+         compare predictions and timing to the research panel.
+Output:  A source-consistency report used by later prediction stages.
+Safety:  Data are checked locally; observations are neither uploaded nor altered.
 """
 from __future__ import annotations
 import argparse

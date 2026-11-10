@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Read-only TREE Mac numerical diagnostics v2: report every scoring difference.
+"""Evaluate the fixed tree-model tuning grid on historical observations.
 
-Runs the frozen LINEAR and TREE implementations in an isolated temporary output tree.
-Only a SHA256 *input identity* field is adjusted in temporary config copies to
-match a separately audited Mac FEATURE panel; no scientific settings are changed.
-Preserves unsuccessful TREE outputs in a private local archive when requested.
-Does NOT approve TREE when numerical scores disagree with frozen comparators.
-"""
+The helper runs the specified Random Forest, HistGradientBoosting and XGBoost
+implementations, checks selected parameters, and records numerical deviations.
+All output stays in the private research run; this is not an extra user step."""
 from __future__ import annotations
 import argparse, hashlib, json, os, platform, subprocess, sys, tempfile, zipfile
 from pathlib import Path

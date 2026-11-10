@@ -1,12 +1,9 @@
-"""STEP 05 — Forecast future portfolio variance with frozen ML parameters.
+"""STEP 05 — Construct monthly out-of-sample covariance forecasts.
 
-Input:  FEATURE features and Step 04 selected model parameters; no test scores.
-Process: Refit models annually with labels available at the as-of date,
-         generate 2018–2025 monthly variance predictions, construct 25x25
-         covariance matrices from the specified historical correlation estimator.
-Output:  Private forecast CSV/NPY files and independent numeric QA report.
-Safety:  No post-hoc tuning using 2018–2025 realized performance.
-"""
+Inputs: Historical A/B features and selected model settings.
+Process: Refit models annually using earlier labels, forecast monthly marginal
+         second moments, and combine them with historical correlations.
+Outputs: 2018–2025 forecasts and covariance matrices."""
 import sys
 from scripts.pipeline.common import call, paths, report_status
 

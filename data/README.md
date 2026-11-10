@@ -1,38 +1,38 @@
-# Reproduce the eight-step empirical study
+# Research pipeline: eight understandable steps
 
-**One entry point:** `run_pipeline.py` — all numerical research code and reference configurations live in the eight `scripts/step_*` folders. There is no independent test suite, legacy version, Docker image or global environment setup.
+The project has one user-facing execution command: `python data/run_pipeline.py --source PATH_TO_FF25_ZIP`.
+Each `step_XX_*` folder has a short README and a `run.py` entry point.
 
-| Step | Purpose | Core source |
-|---|---|---|
-| 01 | Data loading, source identity and quality summaries | `scripts/step_01_data_validation/` |
-| 02 | PCA factor drift, covariance baselines and simulation | `scripts/step_02_factor_drift/` |
-| 03 | Leakage-safe monthly prediction features | `scripts/step_03_feature_engineering/` |
-| 04 | Ridge, RF, HistGB and XGBoost validation and tuning | `scripts/step_04_ml_tuning/` |
-| 05 | Historical expanding-window risk forecasts | `scripts/step_05_forecasting/` |
-| 06 | Gaussian scores, minimum-variance portfolios and bootstrap | `scripts/step_06_risk_and_gmvp/` |
-| 07 | Feature attribution and anomaly explanations | `scripts/step_07_explainability/` |
-| 08 | Research tables, figures and evidence bundle | `scripts/step_08_figures_and_export/` |
+| Step | Purpose |
+| --- | --- |
+| 01 | Load and describe official daily portfolio returns |
+| 02 | Estimate PCA factor structure and covariance benchmarks |
+| 03 | Build lagged features and next-month risk labels without look-ahead |
+| 04 | Select linear/tree parameters using historical validation |
+| 05 | Produce fixed-parameter monthly risk and covariance forecasts |
+| 06 | Compare forecast loss and constrained portfolio risk |
+| 07 | Explain model predictions and unusual risk estimates |
+| 08 | Export charts, tables and paper-ready evidence |
 
-Within each step, `methods/` contains the actual mathematical implementations, `settings/` the exact model parameters, and `reference_inputs/` only the small historical research inputs needed by the analysis. Code that checks data and numerical integrity is retained under Step 01's `integrity/`, rather than distributed as an additional release-testing product.
+**Why is there an `internal/` folder?**
+ It contains small reference files and mathematical consistency checks required to prevent silently incorrect outputs (wrong data vintage, future data leakage, invalid covariance estimates). These are automatically handled by the step runner, not instructions for readers to execute more code. The archive intentionally does **not** include an external test suite or a collection of old versions.
 
-## Run on Mac (Python 3.13)
-
-From repository root:
+## Reproduce on macOS (Python 3.13)
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r data/requirements.txt
 python data/run_pipeline.py --plan
-python data/run_pipeline.py --source ~/Downloads/25_Portfolios_5x5_Daily_CSV.zip --run-dir ~/Downloads/Factor_Drift_Scripts_Only_Run
+python data/run_pipeline.py \
+  --source ~/Downloads/25_Portfolios_5x5_Daily_CSV.zip \
+  --run-dir ~/Downloads/Factor_Drift_Readable_Run
 ```
 
-The **exact archived Kenneth French FF25 daily ZIP** is required: SHA256 `820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276`. The latest public source download may differ. The dataset is not redistributed.
+The specific Kenneth French FF25 archive, SHA256 `820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276`, is required but is not redistributed. You can supply the same archived ZIP used in the research; a different public-data vintage will fail deliberately. Large derived outputs stay outside the repository. Use the same command plus `--resume` to continue an interrupted run.
 
-The runner copies the step source into a private workspace and stages the original immutable mathematical code under its expected module paths **inside the private workspace only**. This avoids editing the verified algorithms to accommodate the prettier GitHub layout. Generated full-resolution FF25 outputs stay outside the repository.
+A completed run produces `pipeline_status.json` and `MAC_PAPER_RESULTS_AND_FIGURES_FOR_REVIEW.zip`. The study is retrospective and exploratory; passing integrity checks does not establish prospective forecasting superiority.
 
-If interrupted, run the same command with `--resume`; do not delete the private run directory. A complete run produces `pipeline_status.json` and `MAC_PAPER_RESULTS_AND_FIGURES_FOR_REVIEW.zip` in the run directory. Every stage's log is preserved there.
+## Reading the implementation
 
-## Scope
-
-The 2018–2025 study is retrospective and exploratory. The code does not prove an untouched prospective validation, market tradability, or the absence of numerical precision constraints.
+Begin with each step's `README.md`, followed by its `run.py`. Mathematical implementations live in `methods/`, fixed settings in `settings/`, and validation helpers or reference records in `internal/`. The `internal/` directory is **not an extra pipeline stage** and should not be run manually. These checks help catch data-source mismatches, date leakage, and invalid covariance calculations.

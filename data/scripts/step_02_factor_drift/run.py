@@ -1,11 +1,9 @@
-"""STEP 02 — Traditional covariance/PCA models and factor-drift study.
+"""STEP 02 — Factor structure and baseline covariance models.
 
-Input:  Verified FF25 ZIP from Step 01.
-Process: Run the original baseline models, drift alerts, simulations, rolling
-         historical validations, economics and robustness analyses.
-Output:  Fresh baseline tables and figures under workspace/outputs/ plus QA JSON.
-Note:    These are original frozen research modules, NOT new model definitions.
-"""
+Inputs: Validated FF25 daily returns.
+Process: Estimate historical covariance/PCA baselines, examine factor drift,
+         run the pre-specified diagnostics and simulation comparisons.
+Outputs: Baseline risk results, factor-drift statistics, and figures."""
 from __future__ import annotations
 
 import sys
@@ -23,9 +21,9 @@ RESEARCH_COMMANDS = [
     ("baseline_report", ["-m", "scripts.step_02_factor_drift.validation.report"]),
     ("portfolio_economics", ["-m", "scripts.step_02_factor_drift.portfolio_economics.compute", "--zip", "{source}"]),
     ("synthetic_integrity", ["-m", "scripts.step_02_factor_drift.simulation.smoke"]),
-    ("alert_diagnostics", ["-m", "scripts.step_02_factor_drift.drift_detection.audit_alert_failure", "--zip", "{source}"]),
-    ("economic_value", ["-m", "scripts.step_02_factor_drift.portfolio_economics.audit_economic_value", "--zip", "{source}"]),
-    ("robustness", ["-m", "scripts.step_02_factor_drift.validation.audit_robustness", "--zip", "{source}"]),
+    ("alert_diagnostics", ["-m", "scripts.step_02_factor_drift.internal.check_alert_failure", "--zip", "{source}"]),
+    ("economic_value", ["-m", "scripts.step_02_factor_drift.internal.check_economic_value", "--zip", "{source}"]),
+    ("robustness", ["-m", "scripts.step_02_factor_drift.internal.check_robustness", "--zip", "{source}"]),
     ("literature_matrix", ["-m", "scripts.step_02_factor_drift.literature.build_matrix"]),
 ]
 

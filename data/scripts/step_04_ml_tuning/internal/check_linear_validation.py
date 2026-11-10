@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Check Mac FEATURE panel through original LINEAR code WITHOUT changing frozen methods/config.
+"""Validate linear-model scores using the approved historical feature panel.
 
-Requires the FEATURE source audit to have PASSED separately. The Mac panel is accepted
-only by its exact SHA256 as an explicitly audited *input for diagnostic execution*,
-not as an exact match to the historical Linux panel. All LINEAR results are written to
-an isolated temporary directory. This script is not an authorization for TREE–REPORT.
-"""
+This internal helper checks source identity, feature timing, and the fixed
+Ridge/HAR validation schedule. It uses a temporary output directory and does
+not change model coefficients, hyperparameter grids, or reported results."""
 from __future__ import annotations
 import argparse
 import hashlib
