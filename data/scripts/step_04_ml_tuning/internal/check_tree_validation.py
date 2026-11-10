@@ -55,8 +55,8 @@ def check_audits(root,source,feature,linear_models):
           'Mac FEATURE differs from independently audited source rebuild: '+repr(actual))
     p3=json.loads((root/'configs/nonlinear/LINEAR_MODEL_CONFIGS.json').read_text())
     p4=json.loads((root/'configs/nonlinear/TREE_MODEL_PROTOCOL.json').read_text())
-    check(p3.get('data_source_sha256')==LINUX_FEATURE_SHA,'Original LINEAR frozen identity changed')
-    check(p4.get('source_panel_sha256')==LINUX_FEATURE_SHA,'Original TREE frozen identity changed')
+    check(p3.get('data_source_sha256')==LINUX_FEATURE_SHA,'Configured LINEAR input identity changed')
+    check(p4.get('source_panel_sha256')==LINUX_FEATURE_SHA,'Configured TREE input identity changed')
     check(p4.get('n_A_candidates')==12 and p4.get('n_B_models')==3 and p4.get('prediction_floor')==1e-10, 'TREE original protocol changed')
     return p3,p4
 
@@ -129,14 +129,14 @@ def main():
     p.add_argument('--log',required=True,type=Path,help='Execution log path OUTSIDE GitHub directory')
     p.add_argument('--save-private-results',type=Path,default=None,help='Optional private LINEAR/TREE output ZIP for later continuation; NEVER publish')
     a=p.parse_args(); root=a.root.expanduser().resolve();out=a.out.expanduser().resolve();log=a.log.expanduser().resolve()
-    report={'status':'FAIL','mode':'TREE_MAC_NUMERIC_DIAGNOSTIC_ONLY','scope':'LINEAR + TREE validation only (2012-2017), no 2018+ model scoring, no 2026 data','original_configs_modified':False,'github_modified':False,'not_proven':['FORECAST-REPORT and full paper reproduction','historical Linux bytewise panel identity','Mac official full rebuild']}
+    report={'status':'FAIL','mode':'TREE_MAC_NUMERIC_DIAGNOSTIC_ONLY','scope':'LINEAR + TREE validation only (2012-2017), no 2018+ model scoring, no 2026 data','original_configs_modified':False,'github_modified':False,'not_proven':['FORECAST-REPORT and full paper reproduction','independent exact-input panel identity','all subsequent research pipeline stages']}
     try:
         check(out.parent!=root and not root in out.parents,'Report must be outside project checkout')
         check(log.parent!=root and not root in log.parents,'Log must be outside project checkout')
         archive=a.save_private_results.expanduser().resolve() if a.save_private_results else None
         if archive:check(not root in archive.parents,'Private ZIP must stay outside project checkout')
         out.parent.mkdir(parents=True,exist_ok=True);log.parent.mkdir(parents=True,exist_ok=True)
-        log.write_text('TREE Mac numerical diagnostic, no GitHub writes, no original scientific-config edits\n')
+        log.write_text('Tree-model validation check; inputs and model configurations unchanged\n')
         cfg3,cfg4=check_audits(root,a.source.expanduser().resolve(),a.feature_audit.expanduser().resolve(),a.linear_models_gate.expanduser().resolve())
         import sklearn,xgboost,pandas as pd
         check(platform.python_version_tuple()[:2]==('3','13'),'Use Python 3.13 venv')
