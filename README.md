@@ -67,12 +67,18 @@ This highlights an important distinction between **marginal risk prediction, ful
 
 ## 4. Limitations and Future Directions
 
-The project is **still at an early stage**. Several improvements could strengthen its scientific credibility and practical usefulness; none of the following extensions has been completed or established as superior:
+This project is **still at an early stage**. While the current study establishes a reproducible empirical framework, several limitations provide opportunities for further investigation. The following extensions are proposed future work and have not yet been evaluated.
 
-- **More systematic tuning:** Current hyperparameter grids are intentionally modest. Future work could examine broader and more structured search spaces using strictly time-ordered validation, without optimizing on the retrospective evaluation outcomes.
-- **Additional modeling approaches:** Compare more sophisticated probabilistic, regime-aware, and temporal machine-learning methods against transparent linear and covariance baselines, rather than assuming model complexity will help.
-- **Positive-by-construction risk forecasts:** Investigate log-variance or other nonnegative parameterizations, covariance conditioning and calibration, and how rare forecast failures propagate into multivariate risk scores and allocations.
-- **Stronger external validity:** Test genuinely new periods or independent asset universes and, where possible, point-in-time data vintages. The current 2018–2025 results were accessible during research development and are not an untouched prospective holdout.
-- **More rigorous uncertainty and economic realism:** Extend model-refitted inference, sensitivity to multiple comparisons, realistic transaction costs, portfolio constraints, and robustness across market conditions.
+- **Broader Hyperparameter Tuning and Alternative Models:** The current study uses relatively small, predefined hyperparameter grids. Future work could investigate more systematic time-ordered model selection and additional probabilistic, temporal, or regime-aware machine-learning approaches, while maintaining strong statistical benchmarks.
 
-The aim is to produce **more rigorous and robust evidence**, not to guarantee better performance or hide negative findings. The study uses constructed research portfolios, not directly executable security-level positions; interpretability is descriptive rather than causal. The author is responsible for the research claims, third-party data rights, and any required disclosure of AI-assisted research and writing.
+- **Positive-by-Construction Risk Forecasting:** The observed negative raw risk predictions highlight the limitations of unconstrained regression models. Future research could investigate log-second-moment models, nonnegative parameterizations, improved calibration, and numerically stable covariance estimation.
+
+- **More Robust Factor-Drift Detection:** The current PCA-based detector generates relatively few empirical alerts, and its simulation evidence is based partly on deliberately strong factor rotations. Future work could examine weaker or gradual structural changes, alternative detection thresholds, and repeated-monitoring error control.
+
+- **Dynamic Covariance Modeling:** The current machine-learning framework predicts marginal risk measures and combines them with a common historical correlation estimate. An important extension is to investigate whether factor-drift information can improve dynamic correlation or full covariance forecasting.
+
+- **Stronger Out-of-Sample Validation:** The 2018–2025 evaluation is retrospective rather than a genuinely untouched prospective holdout. Future research should evaluate predefined models on independent asset universes or previously unexamined periods, preferably using point-in-time data.
+
+- **More Rigorous Inference and Economic Evaluation:** Future work could introduce model-refitted bootstrap inference, account for multiple model comparisons, and extend the existing portfolio analysis with more realistic trading frictions, alternative allocation constraints, and sensitivity across market conditions.
+
+**The objective of these extensions is to develop more reliable, robust, and economically informative evidence—not simply to obtain better reported model performance.** The current findings remain exploratory, and future results may continue to favor simpler statistical models over more complex alternatives. third-party data rights, and any required disclosure of AI-assisted research and writing.
