@@ -1,9 +1,8 @@
-"""Explicit RELEASE.3 public-source EXPLAIN gate, without private RISK/EXPLAIN archives.
+"""Check fixed scientific outputs before model explanation.
 
-All 88 excluded LINEAR-RISK scientific outputs must equal independently approved SHA256;
-EXPLAIN outputs do not yet exist when this is called. Annual fitting times are
-checked against exact normalized scientific fields, never silently skipped.
-Historical EXPLAIN and RELEASE.1 strict modes remain available and unchanged.
+Verify 88 referenced files by SHA256 and independently check the normalized
+annual fitting logs. Explanation outputs are not expected at this point.
+These checks protect reproducibility and do not change model calculations.
 """
 from pathlib import Path
 import hashlib,json,csv
