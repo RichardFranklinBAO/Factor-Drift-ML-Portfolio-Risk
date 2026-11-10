@@ -80,8 +80,8 @@ def stage(src, dest):
 def reconstruct_forecasting_floor_audit(forecast_file: Path, dest: Path, expected_events):
     """Restore the FORECAST floor audit solely from its already-hashed predictions.
 
-    Uses exactly the historical release reconstruction column order and
-    float formatting. Neither fit, protocol nor FORECAST source data is changed.
+    Preserves the fixed risk-event table column order and
+    float formatting. Neither fit, protocol nor forecast input data is changed.
     """
     import numpy as np
     import pandas as pd
@@ -194,7 +194,7 @@ def dynamic_flags(out, source_events):
 
 
 def score_comparison(out, root):
-    """Compare only displayed model metrics; never demand false Mac/Linux equality."""
+    """Check the reported model metrics without assuming cross-platform bitwise identity."""
     import pandas as pd
     selected = [
         ('RISK_25D_MODEL_COMPARISON.csv', 'model', ['mean_daily_gaussian_loss','mean_daily_equalweight_score','rank_gaussian_loss']),
