@@ -5,9 +5,19 @@
 
 ## 1. What Is the Research Question?
 
-**Can changes in estimated factor structure help forecast portfolio risk and improve risk-based allocation decisions?** This independent, early-stage academic project investigates when PCA factor-space drift contains useful information beyond established covariance and volatility models, and when additional machine-learning flexibility can instead make forecasts fragile.
+**Can changes in financial factor structure improve future portfolio risk forecasts, and do these improvements translate into better portfolio allocation decisions?**
 
-The study uses 25 Kenneth French size-by-book-to-market research portfolios. It links three levels of analysis: **factor-drift diagnostics**, **next-month risk forecasting**, and **portfolio decisions based on predicted covariance matrices**. The goal is to evaluate the economic usefulness of these connections, including findings that do *not* favor more complex models. This is ongoing, retrospective research—not a completed theory contribution, peer-reviewed result, or verified trading strategy.
+This is an **early-stage independent academic research project** investigating whether PCA-based factor drift provides additional information for financial risk prediction.
+
+Using 25 size-by-book-to-market portfolios from the Kenneth French Data Library, the study examines three connected questions:
+
+1. **Factor Structure:** Can differences between short-term and long-term PCA factor estimates help identify when risk models should adapt?
+2. **Risk Forecasting:** Can traditional statistical models and machine-learning methods use factor-drift information to improve next-month risk forecasts?
+3. **Portfolio Decisions:** How do differences in risk forecasts affect covariance estimation and the realized risk of minimum-variance portfolios?
+
+The project connects statistical factor analysis, machine learning, and empirical portfolio risk management. It examines both successful and unsuccessful forecasting outcomes rather than assuming that more complex methods are necessarily better.
+
+**The research is ongoing and exploratory.** The current findings provide a foundation for further methodological improvements, broader model tuning, stronger robustness checks, and independent validation.
 
 ## 2. What I Did
 
