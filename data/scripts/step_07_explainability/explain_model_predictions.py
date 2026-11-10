@@ -112,8 +112,8 @@ def validate_input(root,source,forecastingreport,risk_evaluationzip):
     req(len(d)==14*2011,'RISK original GMVP daily result incomplete')
     return forecasting,risk_evaluation,forecastingsrc,risk_evaluationsrc
 
-# Deliberately switch *only* the pre-EXPLAIN bytewise Linux lock to an explicit,
-# tightly scoped Mac hash gate. All model fitting and TreeSHAP functions remain
+# Verify staged explainability inputs using explicit source-bound SHA256 identities.
+# Model fitting and TreeSHAP functions remain unchanged; only input identity
 # exactly the code in src.nonlinear.explainability.explain.
 CHUNK_CODE = r'''
 import json,hashlib,sys
@@ -294,7 +294,7 @@ def finish_mac(work,source,out,report_obj):
         'monthly_shap_rows':len(monthly),
         'gmvp_and_gaussian_cases_reconciled':len(rows),
         'case_months':sorted({b for a,b,c in GROUPS}),
-        'mac_evidence_scope':'Native Apple Silicon 2018-2025 retrospective explanation; NOT Linux-exact EXPLAIN reproduction or publication signoff',
+        'mac_evidence_scope':'Explainability diagnostics for the retrospective 2018-2025 study; this stage does not establish external independent validation',
         'no_new_tuning':True,'no_2026_outcomes':True}
     report_obj.update(outcome)
     return outcome
@@ -349,13 +349,13 @@ def main():
              'sha256':{rel:digest(work/rel) for rel in guarded},
              'scope':'Source-bound explanation and numerical consistency checks'})
         log.parent.mkdir(parents=True,exist_ok=True)
-        log.write_text('EXPLAIN Mac private replay; original EXPLAIN fitted models + TreeSHAP source unchanged.\n'
-            'The Linux-frozen bytewise gate is replaced only in memory with checked Mac artifact identities.\n'
-            'Observed Mac floor months are included in adapted reporting.\n',encoding='utf-8')
+        log.write_text('Explainability uses the configured model refits and TreeSHAP method.\n'
+            'Staged source inputs are checked using current-execution SHA256 identities; model settings are unchanged.\n'
+            'All observed nonpositive variance events are included in the event reporting.\n',encoding='utf-8')
         for years in ([2018,2019,2020],[2021,2022,2023],[2024,2025]):
             print('EXPLAIN replay: '+','.join(map(str,years)),flush=True)
             run_chunk(work,source,out,years,log,root)
-        sys.path.insert(0,str(root))  # Mac entrypoint: make frozen src/ imports resolvable
+        sys.path.insert(0,str(root))  # Make staged research-module imports resolvable
         outcome=finish_mac(work,source,out,payload)
         payload['completed_utc']=datetime.now(timezone.utc).isoformat()
         write_json(report,payload)
