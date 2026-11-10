@@ -21,21 +21,23 @@ The project connects statistical factor analysis, machine learning, and empirica
 
 ## 2. What I Did
 
-I designed, implemented, and reviewed an **eight-step research workflow** that connects financial questions with statistical modeling, reproducible computation, and economic evaluation. The project demonstrates the following research activities:
+I designed, implemented, and reviewed an **eight-step empirical research workflow** connecting financial research questions with statistical modeling, machine learning, portfolio risk evaluation, and reproducible computation.
 
-| Research activity | Methods and implementation |
+| Research Activity | Methods and Implementation |
 |---|---|
-| Research design | Formulated comparisons between short- and long-window PCA factor spaces, drift-triggered updates, and drift features in forecasting models |
-| Data preparation | Parsed historical FF25 daily returns, checked data integrity and temporal availability, and reported descriptive risk statistics |
-| Statistical modeling | Estimated PCA and Ledoit–Wolf covariance benchmarks, factor-drift metrics, HAR-style regression, and Ridge baselines |
-| Machine learning | Built lagged risk features; compared Random Forest, HistGradientBoosting, and XGBoost; selected hyperparameters using 2012–2017 validation observations |
-| Financial evaluation | Constructed positive-diagonal covariance forecasts with a common historical correlation estimator; evaluated 25-dimensional Gaussian scores and constrained minimum-variance portfolios |
-| Research diagnosis | Investigated nonpositive raw variance forecasts, numerical conditioning, model robustness, exploratory bootstrap intervals, TreeSHAP, and feature sensitivity |
-| Reproducibility | Organized a one-command Python pipeline with stage-level documentation, deterministic settings, automated integrity checks, and paper-ready tables/figures |
+| **Research Design** | Developed empirical comparisons of short- and long-window PCA factor structures, factor-drift-triggered model updates, and the incremental predictive value of drift-related features. |
+| **Data Preparation** | Processed historical FF25 daily returns, assessed data quality, enforced past-only information cutoffs, and computed descriptive statistics including return volatility and distributional summaries. |
+| **Statistical Modeling** | Implemented PCA-based factor and covariance estimators, Ledoit–Wolf covariance benchmarks, factor-drift diagnostics, HAR-style regressions, and Ridge models. |
+| **Machine Learning** | Engineered lagged volatility, return, and factor-drift features; trained and compared Random Forest, HistGradientBoosting, and XGBoost models; selected hyperparameters using the 2012–2017 validation period. |
+| **Financial Evaluation** | Constructed 25 × 25 risk matrices using predicted marginal second moments and historical Ledoit–Wolf correlations; evaluated multivariate Gaussian scores and constrained global minimum-variance portfolio outcomes. |
+| **Research Diagnostics** | Investigated nonpositive variance forecasts and numerical instability; conducted exploratory block-bootstrap comparisons, TreeSHAP feature attribution, and model sensitivity analyses. |
+| **Reproducibility** | Organized a one-command Python research pipeline with documented steps, fixed random seeds, software dependencies, automated source-integrity checks, and reproducible tables and figures. |
 
-### Code, paper, and reproduction
+### Code, Paper, and Reproduction
 
-The [Working Paper](paper/working_paper.pdf) and [Supplementary Appendix](paper/supplementary_appendix.pdf) explain the methodology and report results. The computational work is organized in [`data/scripts/`](data/scripts/) as eight numbered research steps. Each step has a short README and a readable `run.py`; core implementations live in `methods/`, while essential supporting checks are grouped in `internal/`. Start with the [pipeline guide](data/README.md).
+The complete methodology and empirical findings are documented in the [Working Paper](paper/working_paper.pdf) and [Supplementary Appendix](paper/supplementary_appendix.pdf). The Python implementation is organized into eight research stages under [`data/scripts/`](data/scripts/), with mathematical methods, supporting checks, and a unified execution entry point.
+
+Reproducing the reported empirical results requires the specified historical FF25 dataset and compatible software dependencies.
 
 From the repository root on a Mac with Python 3.13:
 
