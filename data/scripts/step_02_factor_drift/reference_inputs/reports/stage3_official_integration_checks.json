@@ -1,0 +1,25 @@
+{
+  "official_data_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "test_count": 18,
+  "passed": true,
+  "checks": {
+    "same_official_sha256": true,
+    "frozen_k_and_threshold": true,
+    "validation_2012_2017_only": true,
+    "test_96_months_2018_2025": true,
+    "nine_models_each_month": true,
+    "asof_strictly_before_forecast_period": true,
+    "evaluation_n_days_identical_across_methods": true,
+    "all_losses_finite": true,
+    "sr_lambda_frozen_for_test": true,
+    "stage1_baselines_384_forecasts_identical": true,
+    "gate_matches_exact_frozen_stage2_flags": true,
+    "test_2011_days_per_model": true,
+    "economic_prior_return_independent": true,
+    "test_future_mutation_cannot_change_validation_lambda": true,
+    "prior_2020_02_28_does_not_read_post_asof": true,
+    "forecasts_invariant_to_extreme_future_mutation": true,
+    "covariance_positive_definite": true,
+    "exactly_nine_full_sample_summaries": true
+  }
+}

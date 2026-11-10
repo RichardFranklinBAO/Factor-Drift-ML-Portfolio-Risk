@@ -1,0 +1,32 @@
+{
+  "clipping_by_model": {
+    "EWMA40": 0,
+    "HAR_OLS": 0,
+    "HAR_Ridge": 0,
+    "HistGB-A": 0,
+    "HistGB-B": 0,
+    "Persistence": 0,
+    "RF-A": 0,
+    "RF-B": 0,
+    "Ridge_FullA": 3,
+    "Rolling250": 0,
+    "XGB-A": 4,
+    "XGB-B": 0
+  },
+  "max_hybrid_condition_number": 1445523425.8813646,
+  "max_hybrid_diagonal_error": 1.0061396160665481e-16,
+  "min_hybrid_eigenvalue": 3.3805393336576698e-12,
+  "forecasting_protocol_sha256": "ecef822c6eb445177e987eaa907aebb3e91dc7d993faf3f36151be11605f14a9",
+  "n_annual_supervised_fits": 72,
+  "n_clipped": 7,
+  "n_common_correlations": 96,
+  "n_forecast_rows": 28800,
+  "n_frozen_original_comparators": 192,
+  "n_hybrid_covariances": 1152,
+  "n_matrices_condition_above_1e8": 2,
+  "n_months": 96,
+  "n_original_TREE_files_unchanged": 341,
+  "no_2026_target": true,
+  "no_RISK_scoring": true,
+  "status": "PASS_WITH_CONDITIONING_WARNING"
+}

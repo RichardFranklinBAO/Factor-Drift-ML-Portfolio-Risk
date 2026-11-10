@@ -1,0 +1,15 @@
+{
+  "status": "RISK_SCORE_CONSTRUCTION_PASS",
+  "n_days": 2011,
+  "n_months": 96,
+  "methods_marginal": 12,
+  "methods_full": 14,
+  "marginal_rows": 28800,
+  "full_daily_rows": 28154,
+  "gmvp_daily_rows": 28154,
+  "original_comparator_max_abs_monthly_delta": 1.8189894035458565e-12,
+  "source_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "protocol_sha256": "2b53d8a313760c7f1a9b636158731fc79a140a683a445b1c7e6b0eda10c10aef",
+  "retrospective_exploratory": true,
+  "2026_outcomes_evaluated": false
+}

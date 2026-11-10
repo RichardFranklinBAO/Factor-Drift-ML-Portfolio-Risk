@@ -1,0 +1,56 @@
+{
+  "stage": 4,
+  "protocol": "Project_BC_Research_Execution_Plancurrent",
+  "data": "Kenneth French FF25 Size x Book-to-Market DAILY value-weighted return ZIP",
+  "test_period": "2018-01 through 2025-12 (96 months, 2011 trading days)",
+  "k_from_stage1": 5,
+  "gate_threshold_from_stage2": 1.540536919622414,
+  "lambda_from_stage3": "frozen stage3_machine_summary.json",
+  "primary_unchanged": "25-dimensional daily Gaussian covariance loss (Stage 3)",
+  "inference_type": "exploratory after Stage3 outcome inspection; no claim of renewed pristine holdout",
+  "comparison_primary_interest": [
+    "GatedSwitch-EWMA40 vs LedoitWolf-250",
+    "GatedSwitch-EWMA40 vs LH1500-EWMA40"
+  ],
+  "bootstrap_method": "circular calendar-month moving-block resampling of paired monthly loss totals with variable-day weighting",
+  "bootstrap_blocks_months_main": 6,
+  "bootstrap_blocks_months_sensitivity": [
+    3,
+    12
+  ],
+  "bootstrap_draws": 5000,
+  "bootstrap_seed_base": 20261107,
+  "bootstrap_intervals": "percentile 95%; no null-centered p values, no familywise adjustment",
+  "secondary_one_day_score": "equal-weight daily variance QLIKE: log(vhat) + r^2/vhat; squared variance-error also reported",
+  "gmvp": {
+    "position_bounds": "0 <= w_i <= 0.15",
+    "sum_weights": 1.0,
+    "rebalance": "monthly, at next period start with previous observed month-end covariance",
+    "between_rebalances": "daily buy-and-hold drift, not constant-mix",
+    "one_way_turnover": "0.5 * sum absolute(w_new - w_previous_end_drift)",
+    "cost_main_bps_per_traded_side": 10,
+    "cost_sensitivities_bps_per_traded_side": [
+      0,
+      10,
+      25
+    ],
+    "initial_holdings": "Equal Weight for all methods at Jan 2018 beginning",
+    "annualization_days": 252,
+    "tradability_caveat": "FF25 style-sort indices are hypothetical traded proxies"
+  },
+  "annual_rolling_k": {
+    "status": "post-hoc exploratory only; Stage3 test years may enter later recalibration windows",
+    "applies_to": [
+      "PCA-250",
+      "PCA-1500"
+    ],
+    "candidate_k": [
+      2,
+      3,
+      5,
+      8
+    ],
+    "history_for_validation": "preceding 3 calendar years",
+    "retune": "at beginning of each test calendar year"
+  }
+}

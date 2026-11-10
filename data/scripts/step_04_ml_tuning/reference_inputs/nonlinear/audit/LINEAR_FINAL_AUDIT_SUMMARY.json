@@ -1,0 +1,19 @@
+{
+  "stage": "LINEAR",
+  "gate": "PASS_RECOMMENDED",
+  "model_families": 6,
+  "candidate_configurations": 10,
+  "validation_months": 72,
+  "portfolio_month_rows_per_candidate": 1800,
+  "selected_har_ridge_alpha": 0.1,
+  "selected_ridge_fulla_alpha": 10.0,
+  "winner_by_validation_qlike": "EWMA40",
+  "no_2018_2025_scoring": true,
+  "zero_clipping": true,
+  "feature_baseline_file_count_unchanged": 263,
+  "official_ff25_hash_verified": true,
+  "tests": "102 passed, 0 skipped",
+  "paper_audits_disposable_checkout": "PASS",
+  "deterministic_primary_csv_rebuild": "4 / 4 SHA256 identical",
+  "no_GitHub_publication": true
+}

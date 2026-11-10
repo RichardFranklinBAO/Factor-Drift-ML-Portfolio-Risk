@@ -1,0 +1,23 @@
+{
+  "stage": 3,
+  "research_question": "Can as-of subspace distance alerts improve next-month covariance forecasting against long/short PCA and regularized PCA?",
+  "official_ff25_shasum_record": "outputs/reports/stage3_machine_summary.json",
+  "model_not_exact_paper_replication": true,
+  "train": "2000-2011",
+  "validation": "2012-2017",
+  "test": "2018-2025",
+  "common_k": 5,
+  "common_short_window_days": 250,
+  "common_long_window_days": 1500,
+  "factor_ewma_half_life_days": 40,
+  "common_residual_diag_days": 250,
+  "sr_lambda_grid": [0,0.05,0.1,0.2,0.4],
+  "sr_prior": "FF25 grid fixed before seeing returns: 1, Size, B/M, Size*B/M, Size^2 - B/M^2",
+  "sr_projector_units": "scaled by trace(sample_cov)/N to allow decimal-return lambda grid",
+  "gate_threshold": "outputs/reports/frozen_drift_threshold.json:distance_threshold",
+  "gate_hold_init": "2012-01 long-window basis, past-only forward update",
+  "gate_comparison": ["GatedHold-EWMA40", "GatedSwitch-EWMA40"],
+  "primary_score": "daily Gaussian covariance loss, as in Stage1",
+  "secondary_score": "equal-weight predicted-vs-realized risk calibration",
+  "not_yet_performed": ["formal inference", "GMVP", "transaction costs", "full original-paper reproduction"]
+}

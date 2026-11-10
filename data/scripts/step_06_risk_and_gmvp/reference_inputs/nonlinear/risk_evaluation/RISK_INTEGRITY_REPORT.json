@@ -1,0 +1,47 @@
+{
+  "status": "PASS_WITH_MANDATORY_NUMERICAL_WARNINGS",
+  "source_FORECAST_archive_sha256": "ca3b6129d9ecf2f0ae2778db5b7a5ade8d393658a3bc0476183e71bb95b651d5",
+  "original_inherited_entries": 381,
+  "original_entry_hash_mismatches": [],
+  "protected_original_ff25_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "RISK_protocol_sha256": "2b53d8a313760c7f1a9b636158731fc79a140a683a445b1c7e6b0eda10c10aef",
+  "RISK_full_days": 2011,
+  "RISK_months": 96,
+  "RISK_marginal_rows": 28800,
+  "RISK_full_daily_score_rows": 28154,
+  "RISK_gmvp_daily_rows": 28154,
+  "RISK_successfully_rebuilt_core_files_exact": 24,
+  "RISK_all_original_files_preserved": true,
+  "new_model_training": false,
+  "flagged_floor_events": 7,
+  "flagged_spd_condition_gt_1e8": 2,
+  "original_paper_modified": false,
+  "EXPLAIN_REPORT_RELEASE_started": false,
+  "github_published": false,
+  "tests": {
+    "total_passed": 159,
+    "failed": 0,
+    "skipped": 0
+  },
+  "legacy_audits": [
+    "LINEAR",
+    "TREE",
+    "FORECAST",
+    "baseline study original numerical",
+    "baseline study submission"
+  ],
+  "legacy_audits_all_passed": true,
+  "full_RISK_reproduction_exit_code": 0,
+  "RISK_second_rebuild_exit_code": 0,
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3",
+    "pytest": "9.0.2"
+  },
+  "outcome_inference": "retrospective exploratory, conditional block-bootstrap, not an untouched test",
+  "separate_official_zip_required_for_reproduction": true
+}

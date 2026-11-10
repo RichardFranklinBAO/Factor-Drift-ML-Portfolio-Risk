@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "stage": "LINEAR",
+  "n_models": 6,
+  "n_candidate_configurations": 10,
+  "n_fit_candidates_each_refit": 7,
+  "n_annual_training_refits": 42,
+  "n_validation_months": 72,
+  "n_distinct_portfolios": 25,
+  "n_rows_per_candidate": 1800,
+  "n_validation_predictions_total": 18000,
+  "n_clipped_total_across_10_candidates": 0,
+  "prediction_floor": 1e-10,
+  "selected_har_ridge_alpha": 0.1,
+  "selected_ridge_fulla_alpha": 10.0,
+  "feature_panel_sha256": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2",
+  "output_sha256": {
+    "forecasts/LINEAR_VALIDATION_ALL_CANDIDATES.csv": "06c901cbec23e88df1a15d1fd54470521ba73c96e705ed067273b065dc0b2435",
+    "tables/LINEAR_VALIDATION_MONTHLY_SCORES.csv": "5a26a5d2eaea9704d7002df17d50f75ddd98ec038b7cbae6ba9b7d1dc99e8d4f",
+    "tables/LINEAR_VALIDATION_CANDIDATE_SCORES.csv": "265f3e0434cdc8e6da9b529e352ed2686e23234ea7a6c354900cf5de5e3e181a",
+    "tables/LINEAR_SELECTED_PARAMETERS.csv": "4253eea685b0b29ce760873b9daccfcfc8885dd25a9c67f9b60b443ed32dee58",
+    "audit/LINEAR_ANNUAL_REFIT_LOG.csv": "6ec6e3dee296933df9342f20350db9ebbc4d4834f2cd73c87a9069931e60ea77"
+  },
+  "source_2018_to_2025_used_for_scoring": false,
+  "2026_target_outcomes_loaded_into_model": false,
+  "scikit_learn_version": "1.8.0",
+  "python": "3.13.5",
+  "notes": "scores are validation, not an independent final test; no B features"
+}

@@ -1,0 +1,17 @@
+{
+  "calibration_on_independent_null_paths": true,
+  "calibration_seed_first": 11000,
+  "evaluation_seed_first": 31000,
+  "threshold_quantile": 0.95,
+  "threshold": 0.47783869598374223,
+  "EXPLORATORY_pathwise_max95_threshold": 0.5284075635705634,
+  "EXPLORATORY_pathwise_method": "95th percentile of independent null maxima over 18 future decision looks; defined after observing high repeated-look false alarms; NOT pre-registered",
+  "calibration_n_paths": 160,
+  "calibration_n_decisions": 4640,
+  "evaluation_n_paths_per_scenario": 80,
+  "change_at": 1700,
+  "observation_days": 2080,
+  "grid_step": 20,
+  "no_statistical_p_values": true,
+  "definition": "post flag any: at least one threshold exceedance among ALL 18 post-change decision dates; repeated looks inflate pathwise false alarms even if per-decision alarm ~0.05"
+}

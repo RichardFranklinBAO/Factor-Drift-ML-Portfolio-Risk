@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "method": "second full locked TREE training in independent output directory, same immutable FEATURE panel/LINEAR comparators, environment pins and precommitted config",
+  "compared_paths": {
+    "forecasts/TREE_VALIDATION_A_ALL_CANDIDATES.csv": {
+      "identical": true,
+      "sha256": "579f025c41cd6179cdf318ecb16c39de1e5ca4f0dd52be83f3330b96498ea9d9",
+      "independent_sha256": "579f025c41cd6179cdf318ecb16c39de1e5ca4f0dd52be83f3330b96498ea9d9"
+    },
+    "forecasts/TREE_VALIDATION_AB_SELECTED.csv": {
+      "identical": true,
+      "sha256": "7483d5deda6400d3e342fb0d4195428bd3206c3a79a69385166a2361b4d64b9d",
+      "independent_sha256": "7483d5deda6400d3e342fb0d4195428bd3206c3a79a69385166a2361b4d64b9d"
+    },
+    "tables/TREE_VALIDATION_A_MONTHLY_SCORES.csv": {
+      "identical": true,
+      "sha256": "fee5a11e18feee8663ee58f8645906b4023ad47fae36021b8f10b2fa3b90cd00",
+      "independent_sha256": "fee5a11e18feee8663ee58f8645906b4023ad47fae36021b8f10b2fa3b90cd00"
+    },
+    "tables/TREE_VALIDATION_A_CANDIDATE_SCORES.csv": {
+      "identical": true,
+      "sha256": "0e4c400163003688d2064aa5a5558ad4023a13c4f1f485b4caa2b2606df3a073",
+      "independent_sha256": "0e4c400163003688d2064aa5a5558ad4023a13c4f1f485b4caa2b2606df3a073"
+    },
+    "tables/TREE_SELECTED_HYPERPARAMETERS.csv": {
+      "identical": true,
+      "sha256": "0f49274d02043abbf510cd125ddc6eec8f647b4e830be5d1382b1b28b0695510",
+      "independent_sha256": "0f49274d02043abbf510cd125ddc6eec8f647b4e830be5d1382b1b28b0695510"
+    },
+    "tables/TREE_VALIDATION_B_MONTHLY_SCORES.csv": {
+      "identical": true,
+      "sha256": "c8d80cb7aed6b1a955123e941923e50a597c46fa03be08cf7aff3de42d222e0c",
+      "independent_sha256": "c8d80cb7aed6b1a955123e941923e50a597c46fa03be08cf7aff3de42d222e0c"
+    },
+    "tables/TREE_VALIDATION_B_SCORES.csv": {
+      "identical": true,
+      "sha256": "8fabf2835dbf7d65bdaab75bab780aab645787bfee790d2e37486d4f245d3277",
+      "independent_sha256": "8fabf2835dbf7d65bdaab75bab780aab645787bfee790d2e37486d4f245d3277"
+    },
+    "tables/TREE_VALIDATION_OVERALL_LINEAR_COMPARISON.csv": {
+      "identical": true,
+      "sha256": "0c8c0784a514e872016e52a13b9c65939bbc8be4534d40cd5a9ecfb73289e866",
+      "independent_sha256": "0c8c0784a514e872016e52a13b9c65939bbc8be4534d40cd5a9ecfb73289e866"
+    },
+    "tables/TREE_VALIDATION_PAIRED_MONTHLY_DIFFERENCES.csv": {
+      "identical": true,
+      "sha256": "db8f430a83772eb5e5c896c6f738dce5a261ec8727d5365a54632f7589f27254",
+      "independent_sha256": "db8f430a83772eb5e5c896c6f738dce5a261ec8727d5365a54632f7589f27254"
+    }
+  },
+  "n_byte_identical_core_csvs": 9,
+  "n_replayed_annual_fits": 90,
+  "annual_log_non_timing_fields_identical": true,
+  "selected_only_independent_replay": {
+    "forecasts/TREE_VALIDATION_AB_SELECTED.csv": true,
+    "tables/TREE_VALIDATION_B_SCORES.csv": true,
+    "tables/TREE_VALIDATION_OVERALL_LINEAR_COMPARISON.csv": true,
+    "tables/TREE_VALIDATION_PAIRED_MONTHLY_DIFFERENCES.csv": true,
+    "tables/TREE_SELECTED_HYPERPARAMETERS.csv": true
+  },
+  "non_reproducible_timing_log_note": "fit_seconds differs by CPU scheduling, model parameters/eligible training months equal",
+  "all_2012_2017_only": true
+}

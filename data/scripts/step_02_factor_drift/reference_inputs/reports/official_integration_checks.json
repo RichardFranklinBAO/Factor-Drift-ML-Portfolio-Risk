@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": {
+    "zip_hash_matches_qa": true,
+    "valid_qa_pass": true,
+    "validation_ends_before_test": true,
+    "frozen_k_in_candidate_list": true,
+    "k_matches_archived_validation": true,
+    "monthly_rows_96x4": true,
+    "exact_methods": true,
+    "all_2018_2025_months": true,
+    "n_days_2011_each_method": true,
+    "no_prediction_same_day_or_later": true,
+    "as_of_is_previous_observed_trading_day": true,
+    "summary_44_rows": true,
+    "full_scope_days_2011_each_method": true,
+    "actual_official_months_scores_recompute": true,
+    "future_extreme_mutation_no_lookahead": true
+  },
+  "n_checks": 15,
+  "passed_checks": 15,
+  "real_source_zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "confirmed_asof_examples": [
+    {
+      "oos_month": "2018-01",
+      "as_of": "2017-12-29"
+    },
+    {
+      "oos_month": "2020-04",
+      "as_of": "2020-03-31"
+    },
+    {
+      "oos_month": "2025-12",
+      "as_of": "2025-11-28"
+    }
+  ],
+  "max_covariance_difference_when_future_returns_mutated": 0.0,
+  "max_recomputed_score_absolute_difference": 4.547473508864641e-13,
+  "disclaimer": "This verifies implementation chronology and reproducibility; it does not establish model superiority or statistical significance."
+}

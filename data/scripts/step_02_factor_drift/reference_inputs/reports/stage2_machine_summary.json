@@ -1,0 +1,38 @@
+{
+  "status": "STAGE2_EXECUTED",
+  "official_data_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "dataset": "25 value-weighted FF25 portfolios, 2000-01-03 to 2025-12-31",
+  "factor_count_frozen_stage1": 5,
+  "diagnostic": "||P_250 - P_1500||_F, P = U @ U.T",
+  "eigen_gap": "(lambda_k - lambda_(k+1)) / lambda_1, calculated separately on short and long PCA",
+  "volatility": "past 60 daily equal-weight returns, standard deviation times sqrt(252)",
+  "real_threshold": {
+    "distance_threshold": 1.540536919622414,
+    "normalized_threshold": 0.4871605485586569,
+    "quantile": 0.95,
+    "calibration_period": "2012-01 to 2017-12",
+    "calibration_n_months": 72,
+    "method": "empirical validation quantile; NOT a statistical p-value",
+    "k": 5,
+    "n_assets": 25,
+    "lookahead_guard": "threshold does not use dates >=2018-01-01",
+    "note": "Large projector distance indicates a diagnostic warning, not identified structural loading drift."
+  },
+  "diagnostics_first_month": "2006-01",
+  "diagnostics_last_month": "2025-12",
+  "n_monthly_diagnostics": 240,
+  "test_monthly_count": 96,
+  "test_months_flagged": 7,
+  "test_flag_rate": 0.07291666666666667,
+  "test_max_distance_month": "2025-02",
+  "test_max_distance": 1.5585622395300427,
+  "test_distance_vs_vol_pearson": -0.1953871246443787,
+  "simulated_threshold": 0.47783869598374223,
+  "simulation_results_file": "outputs/tables/diagnostic_simulation.csv",
+  "does_not_claim": [
+    "economic factor identification",
+    "valid p-values",
+    "Stage 3 OOS improvement",
+    "simulation realism outside specified DGP"
+  ]
+}

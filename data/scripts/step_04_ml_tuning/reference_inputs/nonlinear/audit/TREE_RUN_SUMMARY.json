@@ -1,0 +1,47 @@
+{
+  "2018_2025_ML_scoring_performed": false,
+  "2026_outcomes_loaded": false,
+  "last_label_used": "2017-12",
+  "max_candidate_clip_fraction": 0.0,
+  "n_A_candidate_predictions": 21600,
+  "n_A_candidates": 12,
+  "n_A_clips": 0,
+  "n_annual_fits": 90,
+  "n_historical_rows_read": 5400,
+  "n_portfolios": 25,
+  "n_selected_AB_predictions": 10800,
+  "n_selected_B_clips": 0,
+  "output_hashes": {
+    "audit/TREE_ANNUAL_FIT_LOG.csv": "d389d9c61063667e9f07711e96deca59283bc9559f13e634bd706096855acbe6",
+    "forecasts/TREE_VALIDATION_AB_SELECTED.csv": "7483d5deda6400d3e342fb0d4195428bd3206c3a79a69385166a2361b4d64b9d",
+    "forecasts/TREE_VALIDATION_A_ALL_CANDIDATES.csv": "579f025c41cd6179cdf318ecb16c39de1e5ca4f0dd52be83f3330b96498ea9d9",
+    "tables/TREE_SELECTED_HYPERPARAMETERS.csv": "0f49274d02043abbf510cd125ddc6eec8f647b4e830be5d1382b1b28b0695510",
+    "tables/TREE_VALIDATION_A_CANDIDATE_SCORES.csv": "0e4c400163003688d2064aa5a5558ad4023a13c4f1f485b4caa2b2606df3a073",
+    "tables/TREE_VALIDATION_A_MONTHLY_SCORES.csv": "fee5a11e18feee8663ee58f8645906b4023ad47fae36021b8f10b2fa3b90cd00",
+    "tables/TREE_VALIDATION_B_MONTHLY_SCORES.csv": "c8d80cb7aed6b1a955123e941923e50a597c46fa03be08cf7aff3de42d222e0c",
+    "tables/TREE_VALIDATION_B_SCORES.csv": "8fabf2835dbf7d65bdaab75bab780aab645787bfee790d2e37486d4f245d3277",
+    "tables/TREE_VALIDATION_OVERALL_LINEAR_COMPARISON.csv": "0c8c0784a514e872016e52a13b9c65939bbc8be4534d40cd5a9ecfb73289e866",
+    "tables/TREE_VALIDATION_PAIRED_MONTHLY_DIFFERENCES.csv": "db8f430a83772eb5e5c896c6f738dce5a261ec8727d5365a54632f7589f27254"
+  },
+  "protocol_sha256": "81ba731340bec0f6d0909574156c2dfb1b9b8732f4e1d2262d0984f1b5278e36",
+  "python": "3.13.5",
+  "selected": {
+    "HistGB": {
+      "l2_regularization": 0,
+      "max_leaf_nodes": 7
+    },
+    "RF": {
+      "max_depth": 5,
+      "min_samples_leaf": 25
+    },
+    "XGB": {
+      "max_depth": 3,
+      "min_child_weight": 50
+    }
+  },
+  "sklearn": "1.8.0",
+  "status": "PASS",
+  "validated_against_LINEAR_frozen_comparators": true,
+  "validation_months": 72,
+  "xgboost": "3.1.3"
+}

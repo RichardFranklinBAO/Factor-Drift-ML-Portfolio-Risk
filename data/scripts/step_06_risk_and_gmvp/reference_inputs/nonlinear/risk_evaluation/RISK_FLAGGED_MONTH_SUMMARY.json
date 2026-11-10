@@ -1,0 +1,11 @@
+{
+  "flagged_events": 7,
+  "months": [
+    "2020-06",
+    "2023-04"
+  ],
+  "max_portfolio_qlike": 2874599.7014210694,
+  "min_portfolio_qlike": 622003.2899385438,
+  "full_sample_flagged_retained": true,
+  "posthoc_sensitivity_only": true
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If using this unpublished research software, please cite the associated working paper and separately acknowledge the Kenneth French Data Library."
+title: "When Is Factor Drift Informative? Machine Learning and Dynamic Factor Models for Portfolio Risk Forecasting"
+type: software
+authors:
+  - family-names: Bao
+    given-names: Conglin
+license: MIT
+# date-released intentionally omitted: not published or publicly released.

@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "audit_scope": "validation-period csv arithmetic and annual-fit metadata",
+  "n_candidates": 10,
+  "n_scored_rows": 18000,
+  "validation_months": 72,
+  "selected": {
+    "HAR_Ridge": 0.1,
+    "Ridge_FullA": 10.0
+  },
+  "details": [
+    {
+      "candidate": "EWMA40",
+      "qlike": -8.239997438439282,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "HAR_OLS",
+      "qlike": -8.204092302385142,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "HAR_Ridge[alpha=0.1]",
+      "qlike": -8.204090456417312,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "HAR_Ridge[alpha=10]",
+      "qlike": -8.203907928945423,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "HAR_Ridge[alpha=1]",
+      "qlike": -8.204073844757623,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "Persistence",
+      "qlike": -8.13821938122777,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "Ridge_FullA[alpha=0.1]",
+      "qlike": -8.203145621091124,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "Ridge_FullA[alpha=10]",
+      "qlike": -8.203710722219862,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "Ridge_FullA[alpha=1]",
+      "qlike": -8.203207529278416,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    },
+    {
+      "candidate": "Rolling250",
+      "qlike": -8.202829194473846,
+      "n_months": 72,
+      "n_rows": 1800,
+      "clipped": 0
+    }
+  ],
+  "no_2018_2025_scoring": true,
+  "output_source_hashes": {
+    "LINEAR_VALIDATION_ALL_CANDIDATES.csv": "06c901cbec23e88df1a15d1fd54470521ba73c96e705ed067273b065dc0b2435",
+    "LINEAR_VALIDATION_CANDIDATE_SCORES.csv": "265f3e0434cdc8e6da9b529e352ed2686e23234ea7a6c354900cf5de5e3e181a"
+  }
+}

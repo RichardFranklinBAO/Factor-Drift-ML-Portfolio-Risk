@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "sha256_unchanged": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "n_rows_verified": 240,
+  "k_frozen_from_validation": 5,
+  "n_test_flags": 7,
+  "threshold_frozen": 1.540536919622414,
+  "as_of_date_valid_for_all_rows": true,
+  "spotcheck_results": [
+    {
+      "period": "2018-09",
+      "as_of": "2018-08-31",
+      "all_metrics_match_past_only": true,
+      "after_decision_future_shock_changes_historical_diagnostic": false
+    },
+    {
+      "period": "2020-03",
+      "as_of": "2020-02-28",
+      "all_metrics_match_past_only": true,
+      "after_decision_future_shock_changes_historical_diagnostic": false
+    },
+    {
+      "period": "2023-07",
+      "as_of": "2023-06-30",
+      "all_metrics_match_past_only": true,
+      "after_decision_future_shock_changes_historical_diagnostic": false
+    },
+    {
+      "period": "2025-02",
+      "as_of": "2025-01-31",
+      "all_metrics_match_past_only": true,
+      "after_decision_future_shock_changes_historical_diagnostic": false
+    }
+  ],
+  "note": "Tests validate programmatic as-of discipline, not causal identification or statistical test size."
+}

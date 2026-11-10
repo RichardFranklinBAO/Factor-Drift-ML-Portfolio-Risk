@@ -1,0 +1,97 @@
+{
+  "audit_stage": "DATA feasibility ONLY",
+  "zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "csv_member_sha256": "ef7d17f85368e9618ac3fd855e3fca9ea955e0188a48a6d05dec10ccc0622c23",
+  "section": "Average Value Weighted Returns -- Daily",
+  "units": "decimal daily simple returns; CSV percent divided by 100",
+  "periods": {
+    "warmup_1994_1999": {
+      "first_day": "1994-01-03",
+      "last_day": "1999-12-31",
+      "trading_days": 1515,
+      "calendar_months": 72,
+      "assets": 25,
+      "portfolio_month_rows": 1800,
+      "missing_cells": 0,
+      "min_daily_returns_pct_as_original": "not recorded, not necessary for feasibility"
+    },
+    "development_2000_2011": {
+      "first_day": "2000-01-03",
+      "last_day": "2011-12-30",
+      "trading_days": 3019,
+      "calendar_months": 144,
+      "assets": 25,
+      "portfolio_month_rows": 3600,
+      "missing_cells": 0,
+      "min_daily_returns_pct_as_original": "not recorded, not necessary for feasibility"
+    },
+    "validation_2012_2017": {
+      "first_day": "2012-01-03",
+      "last_day": "2017-12-29",
+      "trading_days": 1509,
+      "calendar_months": 72,
+      "assets": 25,
+      "portfolio_month_rows": 1800,
+      "missing_cells": 0,
+      "min_daily_returns_pct_as_original": "not recorded, not necessary for feasibility"
+    },
+    "historical_exploratory_2018_2025": {
+      "first_day": "2018-01-02",
+      "last_day": "2025-12-31",
+      "trading_days": 2011,
+      "calendar_months": 96,
+      "assets": 25,
+      "portfolio_month_rows": 2400,
+      "missing_cells": 0,
+      "min_daily_returns_pct_as_original": "not recorded, not necessary for feasibility"
+    },
+    "combined_2000_2025": {
+      "first_day": "2000-01-03",
+      "last_day": "2025-12-31",
+      "trading_days": 6539,
+      "calendar_months": 312,
+      "assets": 25,
+      "portfolio_month_rows": 7800,
+      "missing_cells": 0,
+      "min_daily_returns_pct_as_original": "not recorded, not necessary for feasibility"
+    }
+  },
+  "cross_section_dependence_development_validation": {
+    "period": "2000–2017 ONLY",
+    "mean_pairwise_daily_return_correlation": 0.8617860777774725,
+    "min_pairwise_daily_return_correlation": 0.6881574065810843,
+    "max_pairwise_daily_return_correlation": 0.9686696817787241,
+    "top_correlation_eigenvalue": 21.71022624052529,
+    "top_eigenvalue_share": 0.8684090496210116,
+    "correlation_participation_ratio_tr2_over_trR2": 1.3211834045307966,
+    "interpretation": "descriptive cross-sectional concentration; NOT an effective count of independent time observations"
+  },
+  "temporal_proxy_development_validation": {
+    "period": "2000–2017 ONLY",
+    "definition": "for each month, mean over trading days of cross-asset mean squared decimal daily returns; diagnostics only",
+    "n_months": 216,
+    "lag1_autocorrelation": 0.7627735835634696,
+    "lag3_autocorrelation": 0.42914176317499053,
+    "lag12_autocorrelation": 0.047924197766860105,
+    "no_target_panel_created": true
+  },
+  "holdout_2026_quarantine": {
+    "status": "QUARANTINED; no 2026 return means, labels, volatility, performance or correlations calculated",
+    "source_max_date": "2026-09-30",
+    "candidate_months": "2026-01 through 2026-09 (9 calendar months, NOT an adequately powered independent test)",
+    "no_2026_outcomes_used_for_DATA": true
+  },
+  "warmup_feasibility": {
+    "n_days_1994_1999": 1515,
+    "fully_observed_25_asset_panel": true,
+    "enough_for_1500_day_feature_asof_1999_12_31": true,
+    "development_months_if_only_2000_plus_for_long_history": 72,
+    "development_months_if_1994_1999_warmup_approved": 144,
+    "warmup_proposed_not_implemented": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

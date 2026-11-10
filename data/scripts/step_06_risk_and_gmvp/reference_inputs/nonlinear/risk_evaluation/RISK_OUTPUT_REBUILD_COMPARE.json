@@ -1,0 +1,126 @@
+{
+  "rebuild_core_count": 24,
+  "all_exact": true,
+  "items": [
+    {
+      "name": "RISK_25D_GAUSSIAN_DAILY.csv",
+      "same_sha256": true,
+      "sha256": "b435979194f40aded0c4245e152387337fa0e405557fa65a269f1e16650eed81"
+    },
+    {
+      "name": "RISK_25D_GAUSSIAN_MONTHLY.csv",
+      "same_sha256": true,
+      "sha256": "cb22e619371ad1ff4c448482202d64b70eb59c3622770baeaf108f2bd722070c"
+    },
+    {
+      "name": "RISK_25D_MODEL_COMPARISON.csv",
+      "same_sha256": true,
+      "sha256": "8bb924bbb466572face1a2ddba1a76698e2cf7b7c86b2ac25787a1273e32743d"
+    },
+    {
+      "name": "RISK_25D_YEARLY.csv",
+      "same_sha256": true,
+      "sha256": "853ed8655af623719aba9881dcc7ae2fedbdd97f61b90ce50ed7a58e1851a026"
+    },
+    {
+      "name": "RISK_EXPLORATORY_PAIRED_BOOTSTRAP.csv",
+      "same_sha256": true,
+      "sha256": "1fcf8846757ee45fedb8f66569e33d3077291543fd2f25940508a297cd9a1909"
+    },
+    {
+      "name": "RISK_FIXED_EW_DAILY.csv",
+      "same_sha256": true,
+      "sha256": "8635bf84e6fa4913f30499fcab43846446d13df00e2a6918198483cbd827c344"
+    },
+    {
+      "name": "RISK_FIXED_EW_MODEL_COMPARISON.csv",
+      "same_sha256": true,
+      "sha256": "8b253a412af538734f6a012deb3ec188d00a74cde2f3fb0e7de29549b266a249"
+    },
+    {
+      "name": "RISK_FLAGGED_MONTH_ATTRIBUTION.csv",
+      "same_sha256": true,
+      "sha256": "18792882ff98c15a72132439b316d130e5851fde26da82529e39c15fe1a1dab2"
+    },
+    {
+      "name": "RISK_FLAGGED_MONTH_SUMMARY.json",
+      "same_sha256": true,
+      "sha256": "435a7eee5d57b3524c93c7ac2e206f780de53736fcb08a9fdf1687b8858a902c"
+    },
+    {
+      "name": "RISK_FLAGGED_PORTFOLIO_CONTRIBUTIONS.csv",
+      "same_sha256": true,
+      "sha256": "a40fc16a0c0b7da5d7ec330aaad0a603ecb524e7aa86f9e1f31aaf88d7ee77dd"
+    },
+    {
+      "name": "RISK_FROZEN_COMPARATOR_RECONCILIATION.csv",
+      "same_sha256": true,
+      "sha256": "498b0bfb884e9d4a68fb3e0cd2fb1cdc3190e138e41b387b4b2fd251b55e3c65"
+    },
+    {
+      "name": "RISK_GAUSSIAN_STABILITY_AUDIT.csv",
+      "same_sha256": true,
+      "sha256": "58ff7d9fbc5ab2b548b9cd97aba78148bf795d713f144dd4c8e0a14e31e77d00"
+    },
+    {
+      "name": "RISK_GAUSSIAN_STABILITY_AUDIT.json",
+      "same_sha256": true,
+      "sha256": "7ed37edf6a9a07aef0c0385b3af4a69c0f163062091d2e4fb3035724276c4a3f"
+    },
+    {
+      "name": "RISK_GMVP_COST_SENSITIVITY.csv",
+      "same_sha256": true,
+      "sha256": "648d8d2eead2bcf3419802d1da377c41645e77071a4adb2949561d9b0c226263"
+    },
+    {
+      "name": "RISK_GMVP_DAILY.csv",
+      "same_sha256": true,
+      "sha256": "31fae46ed04dc389c24a385bc319d5646ecfe7d04e28ae6ce01c073fa7adfbf4"
+    },
+    {
+      "name": "RISK_GMVP_INDEPENDENT_AUDIT.json",
+      "same_sha256": true,
+      "sha256": "a486866e018298e56f596bd82d590e4a05b594cd9b78e2664f9c987852a74716"
+    },
+    {
+      "name": "RISK_GMVP_MONTHLY.csv",
+      "same_sha256": true,
+      "sha256": "01938f99d7a318a2fde5c9613c98af4dc2e3427cc396f96ccdcda48b804ff00c"
+    },
+    {
+      "name": "RISK_GMVP_REBALANCE_WEIGHTS.csv",
+      "same_sha256": true,
+      "sha256": "562d93504f7747846d2642e99f12c13c72bf9e171919c03b9ba37f2606bbaae4"
+    },
+    {
+      "name": "RISK_MARGINAL_MODEL_COMPARISON.csv",
+      "same_sha256": true,
+      "sha256": "67118d9e024bdc0efd92d2ae8c5e085457f3c53786750da0436bbd6d54ba4d61"
+    },
+    {
+      "name": "RISK_MARGINAL_MONTHLY.csv",
+      "same_sha256": true,
+      "sha256": "4ec7ef77c844cf7efe5e56e102731d2850153ab01eda644da2fcda00a1899208"
+    },
+    {
+      "name": "RISK_MARGINAL_PER_PORTFOLIO.csv",
+      "same_sha256": true,
+      "sha256": "710655b0fcbc4791b6c82f08a02905e2303bd01cf436499e1aecac3d09fc0587"
+    },
+    {
+      "name": "RISK_SCORE_SUMMARY.json",
+      "same_sha256": true,
+      "sha256": "186414f2fc41f024840d044b68c086e14fb6b228118c62de1c61c264db75276b"
+    },
+    {
+      "name": "RISK_SYNTHETIC_PREFLIGHT.csv",
+      "same_sha256": true,
+      "sha256": "69b8d43069a707b90d9a79dfeefb7f1cd991c83d68b6773c11a801974e947442"
+    },
+    {
+      "name": "RISK_SYNTHETIC_PREFLIGHT.json",
+      "same_sha256": true,
+      "sha256": "0e834361b44859997b5b555216840d1fb8f00bcfd57c165b95573f2bd6c61844"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "A_selection_correct_for_each_of_three_families": true,
+  "all_A_B_rows_and_hyperparameters_identical_within_family": true,
+  "frozen_LINEAR_comparators_loaded_from_existing_csv": true,
+  "latest_target_month_loaded_for_TREE": "2017-12",
+  "monthly_paired_differences_recomputed_independently": {
+    "H1_primary_XGB-A_minus_Ridge-FullA": -0.018059290096179237,
+    "H2_primary_XGB-B_minus_XGB-A": 0.04164124559011636,
+    "H2_secondary_HistGB-B_minus_HistGB-A": 0.0795995369083215,
+    "H2_secondary_RF-B_minus_RF-A": 0.03160552712052337,
+    "context_XGB-A_minus_EWMA40": 0.018227426123239267,
+    "context_XGB-A_minus_HAR-Ridge": -0.01767955589873064
+  },
+  "n_AB_selected_forecasts": 10800,
+  "n_A_candidates": 12,
+  "n_annual_fits": 90,
+  "n_clipped_A": 0,
+  "n_clipped_B": 0,
+  "n_original_candidate_forecasts": 21600,
+  "never_treat_as_confirmatory": true,
+  "original_FEATURE_panel_hash": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2",
+  "protocol_hash": "81ba731340bec0f6d0909574156c2dfb1b9b8732f4e1d2262d0984f1b5278e36",
+  "recomputed_A_scores": [
+    {
+      "candidate": "HistGB[leaves=15,l2=0]",
+      "family": "HistGB",
+      "recomputed_qlike": -8.216098831004905
+    },
+    {
+      "candidate": "HistGB[leaves=15,l2=1]",
+      "family": "HistGB",
+      "recomputed_qlike": -8.215204825378672
+    },
+    {
+      "candidate": "HistGB[leaves=7,l2=0]",
+      "family": "HistGB",
+      "recomputed_qlike": -8.22043142406918
+    },
+    {
+      "candidate": "HistGB[leaves=7,l2=1]",
+      "family": "HistGB",
+      "recomputed_qlike": -8.21980333525585
+    },
+    {
+      "candidate": "RF[depth=3,leaf=25]",
+      "family": "RF",
+      "recomputed_qlike": -8.19230901703725
+    },
+    {
+      "candidate": "RF[depth=3,leaf=50]",
+      "family": "RF",
+      "recomputed_qlike": -8.192431441075614
+    },
+    {
+      "candidate": "RF[depth=5,leaf=25]",
+      "family": "RF",
+      "recomputed_qlike": -8.225761436119843
+    },
+    {
+      "candidate": "RF[depth=5,leaf=50]",
+      "family": "RF",
+      "recomputed_qlike": -8.225058517917802
+    },
+    {
+      "candidate": "XGB[depth=2,child=25]",
+      "family": "XGB",
+      "recomputed_qlike": -8.2204364359151
+    },
+    {
+      "candidate": "XGB[depth=2,child=50]",
+      "family": "XGB",
+      "recomputed_qlike": -8.22156596975098
+    },
+    {
+      "candidate": "XGB[depth=3,child=25]",
+      "family": "XGB",
+      "recomputed_qlike": -8.221614681294945
+    },
+    {
+      "candidate": "XGB[depth=3,child=50]",
+      "family": "XGB",
+      "recomputed_qlike": -8.22177001231604
+    }
+  ],
+  "scope": "2012-2017 validation/model-selection descriptive only",
+  "status": "PASS"
+}

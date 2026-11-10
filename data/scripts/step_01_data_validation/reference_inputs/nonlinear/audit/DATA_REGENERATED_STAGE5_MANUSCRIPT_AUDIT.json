@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "source_zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "manuscript_sha256": "a11184e99ae5ebae1864fe4ec02011862ca63158bd1dfbda66e3ed7b38ede868",
+  "models_checked": 9,
+  "simulated_scenarios_checked": 4,
+  "bootstrapped_comparisons_checked": 4,
+  "gmvp_methods_checked": 7,
+  "interpretation": "saved-results consistency check, not independent scientific validation"
+}

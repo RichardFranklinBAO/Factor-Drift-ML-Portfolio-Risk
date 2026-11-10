@@ -1,0 +1,16 @@
+{
+  "python": "3.13.5",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "scikit_learn": "1.8.0",
+  "thread_limit": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1
+  },
+  "full_cross_platform_dependency_lock": false,
+  "XGBoost_fitted": false,
+  "models_implemented": "linear/traditional only"
+}

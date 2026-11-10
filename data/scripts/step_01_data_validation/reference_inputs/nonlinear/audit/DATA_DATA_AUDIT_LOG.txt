@@ -1,0 +1,1 @@
+{"PASS": true, "ff25_sha256_match": true, "period_counts": {"warmup_1994_1999": [1515, 72, 0], "development_2000_2011": [3019, 144, 0], "validation_2012_2017": [1509, 72, 0], "historical_exploratory_2018_2025": [2011, 96, 0], "combined_2000_2025": [6539, 312, 0]}, "correlation_mean": 0.8617860777774725, "no_2026_outcomes_inspected": true}

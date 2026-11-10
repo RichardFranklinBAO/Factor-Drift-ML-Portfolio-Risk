@@ -1,0 +1,28 @@
+{
+  "stage": 2,
+  "source": "Stage-1 original official FF25 ZIP; frozen k from 2012–2017 validation",
+  "k_source": "outputs/reports/frozen_k.json",
+  "short_history_days": 250,
+  "long_history_days": 1500,
+  "realized_vol_lookback_days": 60,
+  "real_threshold_source": "2012-2017 empirical distribution of monthly predictor distance",
+  "real_threshold_quantile": 0.95,
+  "real_test_not_used_in_calibration": "2018-2025",
+  "significance": "none claimed; no p-values",
+  "simulation": {
+    "n_assets": 25,
+    "k": 5,
+    "days": 2080,
+    "first_changed_observation_index": 1700,
+    "grid_spacing_days": 20,
+    "n_independent_null_calibration_paths": 160,
+    "n_evaluation_paths_per_scenario": 80,
+    "calibration_quantile": 0.95,
+    "exploratory_familywise_null_max_quantile": 0.95,
+    "exploratory_after_seeing_repeated_look_false_alarms": true,
+    "calibration_seed_start": 11000,
+    "evaluation_seed_start": 31000,
+    "four_scenarios": ["neither", "only-volatility-change", "only-loading-change", "both"]
+  },
+  "not_done_in_stage2": ["adaptive/gated loading update", "post-update covariance forecasts", "formal time-dependent bootstrap hypothesis test", "SR-PCA reproduction", "GMVP", "GARCH", "FactorVAE"]
+}

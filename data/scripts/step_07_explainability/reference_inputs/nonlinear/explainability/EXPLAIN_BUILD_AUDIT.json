@@ -1,0 +1,47 @@
+{
+  "max_abs_raw_forecast_error": 1.0001765041178777e-16,
+  "max_case_gaussian_frozen_abs_error": 1.1920928955078125e-07,
+  "n_clipped_all": 7,
+  "n_clipped_case_assets": 7,
+  "n_fit_states": 56,
+  "n_flagged_case_months": 2,
+  "n_histgb_nonshap_sensitivity_rows": 18150,
+  "n_month_grouped_feature_rows": 2838,
+  "n_nonshap_methods": 16,
+  "n_old_files": 442,
+  "n_prediction_rows_reconciled": 16800,
+  "n_shap_feature_contributions": 70950,
+  "n_shap_methods": 32,
+  "runtime_seconds": 1.502,
+  "shap_models": [
+    {
+      "max_abs_additivity_error": 1.1530425919614729e-11,
+      "model": "RF-A",
+      "n_clipped_records": 0,
+      "n_feature_contribution_records": 8250,
+      "n_rows_exceeding_original_strict_additivity_check": 0
+    },
+    {
+      "max_abs_additivity_error": 1.7502866994298372e-11,
+      "model": "RF-B",
+      "n_clipped_records": 0,
+      "n_feature_contribution_records": 9900,
+      "n_rows_exceeding_original_strict_additivity_check": 0
+    },
+    {
+      "max_abs_additivity_error": 8.610641089035198e-10,
+      "model": "XGB-A",
+      "n_clipped_records": 40,
+      "n_feature_contribution_records": 24000,
+      "n_rows_exceeding_original_strict_additivity_check": 7390
+    },
+    {
+      "max_abs_additivity_error": 1.0025758001575014e-09,
+      "model": "XGB-B",
+      "n_clipped_records": 0,
+      "n_feature_contribution_records": 28800,
+      "n_rows_exceeding_original_strict_additivity_check": 6444
+    }
+  ],
+  "status": "PASS"
+}

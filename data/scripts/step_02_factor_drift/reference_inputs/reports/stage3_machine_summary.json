@@ -1,0 +1,44 @@
+{
+  "execution_status": "STAGE3_RUN_ON_OFFICIAL_DATA",
+  "official_zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "dataset": "FF25 VW Size/BM daily, 2000-01 to 2025-12",
+  "k_prior_frozen": 5,
+  "k_selected_with": "2012-2017 Stage1",
+  "stage2_distance_threshold_prior_frozen": 1.540536919622414,
+  "drift_threshold_selected_with": "2012-2017 Stage2",
+  "sr_lambda_candidates_predeclared": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "sr_lambda_objective": "validation mean daily Gaussian loss; SRPCA only; 2012-2017",
+  "sr_lambda_selected": 0.05,
+  "sr_prior": "25x5 fixed polynomial basis [1,size,book_to_market,size*book_to_market,size^2-book_to_market^2], QR; no returns used",
+  "sr_penalty_scaling": "(1-lambda)*sample_cov + lambda*(trace(sample_cov)/25)*prior_projector; independent adaptation, not exact published tuning",
+  "factor_risk": "same current 250-day EWMA40 factor covariance and uniform 250-day residual diagonal across 5 EWMA models",
+  "stage1_models": "four unchanged 250-day sample, LW, short PCA and 1500-day PCA from Stage1",
+  "gate_switch": "current prior month-end distance>frozen threshold? current short basis:current long basis; every month recalculated",
+  "gate_hold": "initialize long basis in 2012-01, update held basis to short only upon alert; always update factor variance",
+  "final_test": "2018-01 through 2025-12 untouched by tuning",
+  "n_test_months": 96,
+  "n_test_days": 2011,
+  "flagged_test_months": [
+    "2018-09",
+    "2020-03",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2025-01",
+    "2025-02"
+  ],
+  "reproduction_status": "Independently coded analogues; NOT exact replication of 2026 LH-PCA / SR-PCA paper experiments",
+  "not_yet_done": [
+    "GMVP constraints/cost",
+    "block bootstrap confidence intervals",
+    "familywise inference",
+    "higher-dimensional securities",
+    "paper-specific proprietary data"
+  ]
+}

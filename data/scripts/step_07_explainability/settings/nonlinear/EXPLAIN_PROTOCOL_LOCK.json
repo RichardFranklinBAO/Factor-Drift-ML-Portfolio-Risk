@@ -1,0 +1,85 @@
+{
+  "approved_scope": "frozen model interpretation only; RISK full sample unchanged",
+  "baseline": "7c9ae8c6c7abac0fc2afbea48daf54da75ffbb8ba180f7774391df3b9aca3abe",
+  "cases": [
+    {
+      "model": "Ridge_FullA",
+      "month": "2020-06",
+      "n_floored": 3
+    },
+    {
+      "model": "XGB-A",
+      "month": "2023-04",
+      "n_floored": 4
+    }
+  ],
+  "inputs": {
+    "configs/nonlinear/LINEAR_MODEL_CONFIGS.json": "7402ad463f541a4d22d80357d7a5812c0c0d7651ce452d77bc391838a44a591f",
+    "configs/nonlinear/TREE_MODEL_PROTOCOL.json": "81ba731340bec0f6d0909574156c2dfb1b9b8732f4e1d2262d0984f1b5278e36",
+    "configs/nonlinear/FORECAST_PROTOCOL_LOCK.json": "ecef822c6eb445177e987eaa907aebb3e91dc7d993faf3f36151be11605f14a9",
+    "configs/nonlinear/RISK_SCORE_PROTOCOL_LOCK.json": "2b53d8a313760c7f1a9b636158731fc79a140a683a445b1c7e6b0eda10c10aef",
+    "official_ff25_zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+    "outputs/nonlinear/forecasts/FORECAST_COVARIANCE_MATRICES_2018_2025.npy": "bafc9f331d12f7c7984ecce7172f05b3f37bab124cbb2cd4687c96040781c670",
+    "outputs/nonlinear/forecasts/FORECAST_MARGINAL_FORECASTS_2018_2025.csv": "53eea5e8a8fadb1dd4cf216a247046d8404730652f2522f90f6f7df2a12cd058",
+    "outputs/nonlinear/risk_evaluation/RISK_25D_GAUSSIAN_MONTHLY.csv": "cb22e619371ad1ff4c448482202d64b70eb59c3622770baeaf108f2bd722070c",
+    "outputs/nonlinear/risk_evaluation/RISK_GMVP_MONTHLY.csv": "01938f99d7a318a2fde5c9613c98af4dc2e3427cc396f96ccdcda48b804ff00c",
+    "outputs/nonlinear/tables/FEATURE_ML_PANEL.csv": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2"
+  },
+  "interpretability": {
+    "HistGB": "attempt shap.TreeExplainer; if unsupported, label historical-median input perturbation as sensitivity only",
+    "RF": "shap.TreeExplainer with training-only background, fixed sampled months",
+    "XGB": "native exact TreeSHAP model.predict(pred_contribs=True) in raw variance units, all 2400 forecast rows per A/B model",
+    "additivity_abs_tolerance": 1e-10,
+    "additivity_relative_tolerance": 1e-06,
+    "background": "32 equispaced historical training rows, selected independently of evaluation outcomes for each annual vintage",
+    "clipped_outputs": "SHAP never applied to floored outputs",
+    "sampled_months": "January, April, July, October in each of 2018-2025 plus June 2020; 25 assets each, same A/B rows"
+  },
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.13.5",
+    "scipy": "1.17.0",
+    "shap": "0.50.0",
+    "sklearn": "1.8.0",
+    "xgboost": "3.1.3"
+  },
+  "models": [
+    "RF-A",
+    "RF-B",
+    "HistGB-A",
+    "HistGB-B",
+    "XGB-A",
+    "XGB-B",
+    "Ridge_FullA"
+  ],
+  "no_feature_additions": true,
+  "no_new_hyperparameters": true,
+  "numerical": {
+    "25d_components": "frozen FORECAST matrices; 2018-2025 official returns only; cholesky-based scoring, no explicit inverse",
+    "case_months": [
+      "2020-06",
+      "2023-04"
+    ],
+    "no_leave_month_out_primary": true
+  },
+  "prediction_check": {
+    "compare_pre_floor_raw": true,
+    "max_absolute_error": 5e-12,
+    "max_relative_error": 1e-10
+  },
+  "protocol": "EXPLAIN-2026-11-09-pre-analysis-v1",
+  "quarantined_2026": true,
+  "rng_seed": 20261109,
+  "threads": 1,
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ]
+}

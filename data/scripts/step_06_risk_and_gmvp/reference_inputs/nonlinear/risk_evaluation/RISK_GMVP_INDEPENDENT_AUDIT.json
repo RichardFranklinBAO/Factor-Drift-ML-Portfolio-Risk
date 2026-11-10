@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "n_monthly_optimizations_reproduced": 1344,
+  "n_daily_portfolio_records": 28154,
+  "max_weight_delta": 1.0061396160665481e-16,
+  "max_half_l1_turnover_delta": 4.440892098500626e-16,
+  "max_daily_return_delta": 1.5265566588595902e-16,
+  "max_predicted_variance_delta": 9.989567766738316e-17,
+  "max_cost_per_day_delta": 9.990923019453923e-17,
+  "max_vol_reconciliation_delta": 5.273559366969494e-16,
+  "max_cagr_reconciliation_delta": 2.2898349882893854e-15,
+  "max_gmvp_obj_minus_equalweight_obj": 0.0,
+  "cap_only_at_monthly_rebalance": true,
+  "FF25_directly_tradable": false
+}

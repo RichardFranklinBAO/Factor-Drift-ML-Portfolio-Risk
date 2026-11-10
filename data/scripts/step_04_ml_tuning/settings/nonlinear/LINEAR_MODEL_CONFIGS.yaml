@@ -1,0 +1,44 @@
+# Read-only, human-readable mirror of the lock created in LINEAR_MODEL_CONFIGS.json
+# The JSON is the executable source of truth; this YAML was rendered after the lock, without changing settings.
+period:
+  development: ["2000-01", "2011-12"]
+  validation: ["2012-01", "2017-12"]
+  forbid_scores_after: "2017-12"
+training:
+  mode: expanding
+  refit_month: January
+  eligible_target_label_cutoff: previous_December_completed
+  pooled_portfolios: 25
+  target_scale: raw_squared_decimal_daily_return
+  mean_intercept: true
+  intercept_penalized: false
+  standard_scaler_fit: training_window_only
+  standard_scaler_with_mean: true
+  standard_scaler_with_std: true
+  ridge_solver: svd
+selection:
+  metric: equally_weighted_calendar_month_mean_of_portfolio_mean_QLIKE
+  ridge_alpha_grid: [0.1, 1.0, 10.0]
+  tie_break: lowest_numeric_alpha
+  forecast_floor: 1.0e-10
+models:
+  fixed: [Persistence, Rolling250, EWMA40]
+  har_style_ols:
+    features: [own_sq_mean_20, own_sq_mean_60, own_sq_mean_250]
+  har_ridge:
+    features: [own_sq_mean_20, own_sq_mean_60, own_sq_mean_250]
+    alphas: [0.1, 1.0, 10.0]
+  ridge_fulla:
+    features:
+      - own_sq_mean_20
+      - own_sq_mean_60
+      - own_sq_mean_250
+      - own_ewma_sq_hl40
+      - own_downside_sq_mean_60
+      - own_prev_month_simple_return
+      - market_ew_sq_mean_20
+      - market_ew_sq_mean_60
+      - size_bucket
+      - bm_bucket
+    alphas: [0.1, 1.0, 10.0]
+excluded_in_LINEAR: [B_features, RandomForest, HistGradientBoosting, XGBoost, SHAP, 2018_2025_scoring, 2026_outcomes, GMVP, Github_push]

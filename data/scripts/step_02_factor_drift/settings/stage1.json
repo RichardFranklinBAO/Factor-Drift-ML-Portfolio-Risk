@@ -1,0 +1,18 @@
+{
+  "research_stage": 1,
+  "data": "Kenneth French official FF25 Size x BM DAILY, value-weighted",
+  "main_data_start": "2000-01-01",
+  "main_data_end": "2025-12-31",
+  "training_history": "2000-2011 (past-only rolling estimation)",
+  "validation": "2012-01-01/2017-12-31",
+  "test_frozen": "2018-01-01/2025-12-31",
+  "return_unit": "decimal (1% = 0.01)",
+  "month_rebalance": "last observed trading day of prior month",
+  "short_window_days": 250,
+  "long_window_days": 1500,
+  "pca_common_k_candidates": [2,3,5,8],
+  "pca_common_k_tuning": "2012-2017; average daily Gaussian covariance loss over PCA-250 and PCA-1500",
+  "gaussian_covariance_loss": "logdet(Sigma_hat) + r.T @ inv(Sigma_hat) @ r, zero conditional mean, decimal returns",
+  "variance_calibration": "equal-weight daily portfolio sqrt(sum(realized return squared) / sum(predicted variance)); ideal=1",
+  "not_implemented_in_stage1": ["factor drift", "SR-PCA", "RCA", "GMVP optimization", "trading costs", "block-bootstrap inference", "GARCH", "FactorVAE"]
+}

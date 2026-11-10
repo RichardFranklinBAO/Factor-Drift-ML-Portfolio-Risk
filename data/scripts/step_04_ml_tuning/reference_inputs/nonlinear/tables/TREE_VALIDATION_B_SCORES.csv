@@ -1,0 +1,4 @@
+family,featureset,candidate,qlike_month_equal,mae_month_equal,mse_month_equal,n_validation_months,n_clipped,n_raw_nonpositive,n_forecast_rows,clip_fraction
+HistGB,B,"HistGB[leaves=7,l2=0]",-8.1408318871607079,8.2092342525842731e-05,1.3347423746891453e-08,72,0,0,1800,0
+RF,B,"RF[depth=5,leaf=25]",-8.1941559089991873,6.568042882643078e-05,7.3470519883828029e-09,72,0,0,1800,0
+XGB,B,"XGB[depth=3,child=50]",-8.1801287667257654,6.8072256175291085e-05,6.9179319768980186e-09,72,0,0,1800,0

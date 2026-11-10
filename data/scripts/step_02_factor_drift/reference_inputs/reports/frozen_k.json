@@ -1,0 +1,12 @@
+{
+  "chosen_k": 5,
+  "only_data_through": "2017-12-31",
+  "tuning_objective": "average Gaussian loss, short+long PCA",
+  "candidate_k": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "test_never_used_for_tuning": true
+}

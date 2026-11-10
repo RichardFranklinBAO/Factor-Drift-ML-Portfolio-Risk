@@ -1,0 +1,94 @@
+{
+  "basis": "RELEASE.4 pre-refactor original research results (2018-2025 retrospective; not independent holdout)",
+  "official_ff25_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "models": {
+    "HAR_OLS": {
+      "mean_daily_gaussian_loss": -242.1468643630385,
+      "gmvp_realized_ann_vol_gross_pct": 19.288803118697732,
+      "n_positive_prediction_floor_events": 0
+    },
+    "HAR_Ridge": {
+      "mean_daily_gaussian_loss": -242.14686311867968,
+      "gmvp_realized_ann_vol_gross_pct": 19.28880291925108,
+      "n_positive_prediction_floor_events": 0
+    },
+    "EWMA40": {
+      "mean_daily_gaussian_loss": -241.6791817688922,
+      "gmvp_realized_ann_vol_gross_pct": 19.24465216688394,
+      "n_positive_prediction_floor_events": 0
+    },
+    "LedoitWolf-250": {
+      "mean_daily_gaussian_loss": -241.27799396961277,
+      "gmvp_realized_ann_vol_gross_pct": 19.54973662221942,
+      "n_positive_prediction_floor_events": 0
+    },
+    "Rolling250": {
+      "mean_daily_gaussian_loss": -241.24384519147344,
+      "gmvp_realized_ann_vol_gross_pct": 19.54056152807587,
+      "n_positive_prediction_floor_events": 0
+    },
+    "RF-A": {
+      "mean_daily_gaussian_loss": -239.91456071634897,
+      "gmvp_realized_ann_vol_gross_pct": 19.67454462014071,
+      "n_positive_prediction_floor_events": 0
+    },
+    "RF-B": {
+      "mean_daily_gaussian_loss": -239.80532843882548,
+      "gmvp_realized_ann_vol_gross_pct": 19.65970102237805,
+      "n_positive_prediction_floor_events": 0
+    },
+    "LH1500-EWMA40": {
+      "mean_daily_gaussian_loss": -239.49852465544433,
+      "gmvp_realized_ann_vol_gross_pct": 19.22567786088422,
+      "n_positive_prediction_floor_events": 0
+    },
+    "HistGB-A": {
+      "mean_daily_gaussian_loss": -239.09610769271615,
+      "gmvp_realized_ann_vol_gross_pct": 19.39040254301965,
+      "n_positive_prediction_floor_events": 0
+    },
+    "XGB-B": {
+      "mean_daily_gaussian_loss": -239.07581278585278,
+      "gmvp_realized_ann_vol_gross_pct": 19.583957290945982,
+      "n_positive_prediction_floor_events": 0
+    },
+    "HistGB-B": {
+      "mean_daily_gaussian_loss": -238.66140600699674,
+      "gmvp_realized_ann_vol_gross_pct": 19.48564761226837,
+      "n_positive_prediction_floor_events": 0
+    },
+    "Persistence": {
+      "mean_daily_gaussian_loss": -237.6572202676012,
+      "gmvp_realized_ann_vol_gross_pct": 19.267265619947942,
+      "n_positive_prediction_floor_events": 0
+    },
+    "XGB-A": {
+      "mean_daily_gaussian_loss": 399676.812126627,
+      "gmvp_realized_ann_vol_gross_pct": 19.47600637749751,
+      "n_positive_prediction_floor_events": 4
+    },
+    "Ridge_FullA": {
+      "mean_daily_gaussian_loss": 477211.03281281184,
+      "gmvp_realized_ann_vol_gross_pct": 19.529202145486,
+      "n_positive_prediction_floor_events": 3
+    }
+  },
+  "failure_events": {
+    "Ridge_FullA": {
+      "2020-06": 3
+    },
+    "XGB-A": {
+      "2023-04": 4
+    }
+  },
+  "important_frozen_method_notes": {
+    "raw_variance_floor": 1e-10,
+    "2026_quarantined": true,
+    "xgb_shap_precision_exception": "Retained; float32 precision-scaled tolerance",
+    "histgb_explanation": "Historical-median perturbation; NOT SHAP"
+  },
+  "paper_markdown_sha256": {
+    "paper/working_paper.md": "a33d890c5a4399493f75337df693b573268deeb70ecd7aed9f4478d938ff1cba",
+    "paper/supplementary_appendix.md": "f07afb8ed1eb052e12e994f29d5a0e6bb91db2593bab408c3de54b98e949e832"
+  }
+}

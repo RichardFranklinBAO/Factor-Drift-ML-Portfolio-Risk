@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "step": "Revision Step3",
+  "source_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "models_nine_plus_ew": 10,
+  "matched_months": 96,
+  "matched_days": 2011,
+  "n_model_daily_reconstructed": 20110,
+  "n_model_rebalances_reconstructed": 960,
+  "reconciliation": {
+    "max_reconciliation_abs_error": 4.440892098500626e-16,
+    "individual_max_errors": {
+      "daily_gross_return": 9.985502008591496e-17,
+      "daily_predicted_daily_variance": 9.996344030316351e-17,
+      "daily_trading_cost_base": 9.996344030316351e-17,
+      "monthly_turnover_half_l1": 9.8879238130678e-17,
+      "monthly_trade_cost_10bps": 9.996344030316351e-17,
+      "monthly_forecast_daily_vol_posttrade": 9.8879238130678e-17,
+      "monthly_min_weight_posttrade": 0.0,
+      "monthly_max_weight_posttrade": 5.551115123125783e-17,
+      "summary_n_days": 0.0,
+      "summary_n_months": 0.0,
+      "summary_asset_cap": 0.0,
+      "summary_annualized_realized_vol_gross": 8.326672684688674e-17,
+      "summary_annualized_realized_vol_net": 8.326672684688674e-17,
+      "summary_annualized_predicted_vol": 8.326672684688674e-17,
+      "summary_realized_over_predicted_risk_ratio": 2.220446049250313e-16,
+      "summary_annualized_mean_return_gross": 8.326672684688674e-17,
+      "summary_annualized_mean_return_net": 8.326672684688674e-17,
+      "summary_cagr_gross": 8.326672684688674e-17,
+      "summary_cagr_net": 9.71445146547012e-17,
+      "summary_max_drawdown_net": 5.551115123125783e-17,
+      "summary_mean_monthly_half_l1_turnover": 8.326672684688674e-17,
+      "summary_annual_one_way_turnover": 2.220446049250313e-16,
+      "summary_total_trading_cost_fraction": 9.020562075079397e-17,
+      "summary_terminal_wealth_net": 4.440892098500626e-16
+    },
+    "n_daily_positions_with_between_rebalance_cap_drift": 17144,
+    "n_rebalances": 960,
+    "n_daily_rows": 20110
+  },
+  "cost_bps_scenarios": [
+    0,
+    10,
+    25
+  ],
+  "bootstrap": "POST HOC 3/6/12 calendar-month circular moving blocks; 5000 draws; percentile CIs; no multiple comparison correction",
+  "no_new_forecast_model_or_tuning": true,
+  "no_original_outputs_overwritten": true,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "frozen_source_vintage_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276"
+}

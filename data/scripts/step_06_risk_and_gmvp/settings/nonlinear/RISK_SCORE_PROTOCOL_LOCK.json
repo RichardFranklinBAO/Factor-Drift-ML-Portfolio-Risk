@@ -1,0 +1,150 @@
+{
+  "2026_quarantined": true,
+  "authorizations": "RISK ONLY, via user Gate FORECAST independent approval",
+  "bootstrap": {
+    "block_months": [
+      3,
+      6,
+      12
+    ],
+    "ci": "nonparametric percentile 2.5%/97.5%; no null-centered p-values",
+    "contrast_list": [
+      "XGB-A minus Ridge_FullA marginal QLIKE",
+      "XGB-B minus XGB-A marginal QLIKE",
+      "RF-B minus RF-A marginal QLIKE",
+      "HistGB-B minus HistGB-A marginal QLIKE",
+      "XGB-A minus EWMA40 marginal QLIKE",
+      "XGB-A minus LedoitWolf-250 full 25D",
+      "XGB-A minus LH1500-EWMA40 full 25D",
+      "XGB-B minus XGB-A full 25D",
+      "XGB-A minus LedoitWolf-250 GMVP gross realized vol"
+    ],
+    "difference": "model minus comparator (lower preferred); for daily 25D compute resampled loss sums / resampled day counts; for marginal QLIKE equal monthly mean",
+    "draws": 5000,
+    "main_block": 6,
+    "method": "circular paired calendar month moving-block bootstrap",
+    "seed": 20261109,
+    "uncertainty_caveat": "exploratory/post hoc, multiple model comparisons, frozen portfolio paths and no refitting, shared correlated observations"
+  },
+  "comparators_2": [
+    "LedoitWolf-250",
+    "LH1500-EWMA40"
+  ],
+  "date_utc": "2026-11-09",
+  "days_expected": 2011,
+  "fixed_equal_weight": "w=ones(25)/25; pred variance=w^T Sigma_m w, daily score log(var)+(w^T r_d)^2/var; same fixed exposure across every model",
+  "flagged_events": [
+    {
+      "model": "Ridge_FullA",
+      "month": "2020-06",
+      "n_floored": 3
+    },
+    {
+      "model": "XGB-A",
+      "month": "2023-04",
+      "n_floored": 4
+    }
+  ],
+  "flagged_handling": "full sample always includes seven floor events; no exclusions or re-tuning. Post-hoc leave-month-out sensitivity only additionally, not headline",
+  "floor": 1e-10,
+  "gmvp": {
+    "algorithm": "frozen src.eval.stage4_gmvp.gmvp_weights SLSQP, scaled covariance",
+    "annualization": 252,
+    "bounded_at_rebalance_not_daily": true,
+    "bounds": [
+      0.0,
+      0.15
+    ],
+    "cost_bps_per_side": [
+      0,
+      10,
+      25
+    ],
+    "cost_fraction": "2*turnover*bps/10000 on first month day",
+    "initial_holdings": "equal weights; first trading day one-time cost",
+    "monthly_rebalance": true,
+    "no_short": true,
+    "optimization_failure": "STOP with actual solver status; no fallback or regularization",
+    "portfolio_return": "gross daily dot(pre-return drifted weights, asset returns)",
+    "report": [
+      "gross annualized realized volatility ddof=1",
+      "annualized predicted risk",
+      "realized_over_predicted_risk_ratio",
+      "annual one-way turnover",
+      "gross/net 0/10/25-bps CAGR",
+      "net max drawdown"
+    ],
+    "risk_calibration": "sqrt(sum(gross_return^2)/sum(predicted_daily_variance with drifted pre-return weights))",
+    "sum_weights": 1.0,
+    "turnover": "0.5*sum(abs(new_weights-prior_drifted_end_weights))",
+    "within_month": "daily passive drift via frozen drift_after_return"
+  },
+  "input_paths_relative": {
+    "FEATURE_panel": "outputs/nonlinear/tables/FEATURE_ML_PANEL.csv",
+    "FORECAST_COMMON_LW_CORRELATIONS.npy": "outputs/nonlinear/forecasts/FORECAST_COMMON_LW_CORRELATIONS.npy",
+    "FORECAST_COMMON_LW_CORRELATIONS_METADATA.csv": "outputs/nonlinear/forecasts/FORECAST_COMMON_LW_CORRELATIONS_METADATA.csv",
+    "FORECAST_COMMON_LW_NUMERICAL_QA.csv": "outputs/nonlinear/forecasts/FORECAST_COMMON_LW_NUMERICAL_QA.csv",
+    "FORECAST_COVARIANCE_MATRICES_2018_2025.npy": "outputs/nonlinear/forecasts/FORECAST_COVARIANCE_MATRICES_2018_2025.npy",
+    "FORECAST_COVARIANCE_MATRICES_METADATA.csv": "outputs/nonlinear/forecasts/FORECAST_COVARIANCE_MATRICES_METADATA.csv",
+    "FORECAST_FROZEN_ORIGINAL_COMPARATORS.npy": "outputs/nonlinear/forecasts/FORECAST_FROZEN_ORIGINAL_COMPARATORS.npy",
+    "FORECAST_FROZEN_ORIGINAL_COMPARATORS_METADATA.csv": "outputs/nonlinear/forecasts/FORECAST_FROZEN_ORIGINAL_COMPARATORS_METADATA.csv",
+    "FORECAST_MARGINAL_FORECASTS_2018_2025.csv": "outputs/nonlinear/forecasts/FORECAST_MARGINAL_FORECASTS_2018_2025.csv",
+    "FORECAST_floor_events": "outputs/nonlinear/audit/FORECAST_FLOOR_EVENTS.csv",
+    "FORECAST_protocol": "configs/nonlinear/FORECAST_PROTOCOL_LOCK.json",
+    "original_stage3_monthly": "outputs/tables/stage3_monthly_oos.csv",
+    "original_stage3_oos": "outputs/tables/stage3_oos_comparison.csv"
+  },
+  "models_12": [
+    "Persistence",
+    "Rolling250",
+    "EWMA40",
+    "HAR_OLS",
+    "HAR_Ridge",
+    "Ridge_FullA",
+    "RF-A",
+    "RF-B",
+    "HistGB-A",
+    "HistGB-B",
+    "XGB-A",
+    "XGB-B"
+  ],
+  "months_expected": 96,
+  "no_explainability_shap_reporting_manuscript_release_release": true,
+  "primary_25d": "Daily Gaussian logdet(Sigma_m)+r_d^T Sigma_m^-1 r_d (daily simple returns decimals), all 2011 days equally weighted",
+  "primary_marginal": "month-equal mean across 25 portfolio QLIKE log(vhat)+observed_nextmonth_mean_daily_return_sq/vhat, monthly mean over 96 months",
+  "protocol_id": "RISK-LOCKED-BEFORE-SCORING",
+  "raw_source_external": "25_Portfolios_5x5_Daily_CSV.zip, supplied separately; SHA in source_sha256",
+  "returns": "Simple daily returns in decimal units, official FF25; zero-conditional-mean Gaussian risk score; no expected-return model",
+  "scoring_numerical": {
+    "logdet_absolute_tolerance": 1e-06,
+    "method": "np.linalg.cholesky then scipy.linalg.solve_triangular lower=True, logdet=2sum logdiag; no inverse",
+    "nonfinite": "STOP/FAIL, keep all rows and only debug scoring implementation; do not change frozen matrices",
+    "synthetic_absolute_tolerance": 1e-06,
+    "synthetic_preflight": "set synthetic r=L@z for known deterministic normal z on two flagged matrices; compare q=norm(solve_triangular(L,r))^2 against norm(z)^2 and scipy.linalg.cho_solve; compare logdet to np.linalg.slogdet",
+    "synthetic_relative_tolerance": 1e-07
+  },
+  "secondary_25d": "Equal-weight across monthly mean loss across 96 months; report annual and flagged-month attributions",
+  "secondary_marginal": [
+    "month-equal variance MAE",
+    "month-equal variance MSE"
+  ],
+  "source_sha256": {
+    "FF25_raw": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+    "FEATURE_panel": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2",
+    "FORECAST_COMMON_LW_CORRELATIONS.npy": "d1baea0e6bd2170bd52378b1e23d3efbd8510a65bb1a73102b1844b195ae6746",
+    "FORECAST_COMMON_LW_CORRELATIONS_METADATA.csv": "fd78abb1e5b67bbea52ac52a3520a1950bf8c86140a0d3e88657d09cd8340beb",
+    "FORECAST_COMMON_LW_NUMERICAL_QA.csv": "517cce126fc09d97adf16ab21e90c3fa5ddab1e78ec7bbbc0f2318ec97d1b925",
+    "FORECAST_COVARIANCE_MATRICES_2018_2025.npy": "bafc9f331d12f7c7984ecce7172f05b3f37bab124cbb2cd4687c96040781c670",
+    "FORECAST_COVARIANCE_MATRICES_METADATA.csv": "63c4d307a9c116064e61cb2055f2d82dce4bff53402f18c114f46ff9d9ee3f9a",
+    "FORECAST_FROZEN_ORIGINAL_COMPARATORS.npy": "0f420eeb198cb388a7b72a70a5fab7c7968b840973c9ea612452c38e702fab54",
+    "FORECAST_FROZEN_ORIGINAL_COMPARATORS_METADATA.csv": "7c54e001111abc41bc0b12db1e4bdffba88570b85f71716ae6816cdd65e602fe",
+    "FORECAST_MARGINAL_FORECASTS_2018_2025.csv": "53eea5e8a8fadb1dd4cf216a247046d8404730652f2522f90f6f7df2a12cd058",
+    "FORECAST_floor_events": "f11683a243be0ecf70c2a9087b3437da9221eb7b836ea23b97cd150bae7137de",
+    "FORECAST_protocol": "ecef822c6eb445177e987eaa907aebb3e91dc7d993faf3f36151be11605f14a9",
+    "original_stage3_monthly": "e8f0f0d4a60a42a2463a8ff0ed4205e51442d51f4f09d593e631aa6420395b70",
+    "original_stage3_oos": "fbba6d8e6cd272e86947adcef0308ab5de564c93341d6dc5486951016d13d5de"
+  },
+  "status": "pre_score_lock",
+  "test_end": "2025-12",
+  "test_start": "2018-01"
+}

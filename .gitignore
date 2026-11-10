@@ -1,0 +1,19 @@
+# Python / OS generated local files
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+__MACOSX/
+.pytest_cache/
+# Never commit original FF25 ZIP or private generated workspaces
+25_Portfolios_5x5_Daily_CSV.zip
+**/25_Portfolios_5x5_Daily_CSV.zip
+BC_*_Run/
+BC_*_Run_*/
+MAC_PAPER_RESULTS_AND_FIGURES_FOR_REVIEW.zip
+# Sensitive arrays and full-resolution FF25-derived predictions
+data/outputs/nonlinear/forecasts/*.npy
+data/outputs/nonlinear/forecasts/*MARGINAL_FORECASTS*.csv
+\n# Generated workspaces and Apple artifacts\n**/.DS_Store\n**/__pycache__/\n**/.venv/\nFactor_Drift_*_Run/\n**/25_Portfolios_5x5_Daily_CSV.zip\n

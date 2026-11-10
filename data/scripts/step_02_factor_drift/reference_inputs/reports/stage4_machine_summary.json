@@ -1,0 +1,35 @@
+{
+  "stage": "STAGE4_COMPLETED",
+  "fixed_ew_daily_forecast_scoring": "Gaussian variance QLIKE + squared error, no drift or GMVP weight confounding",
+  "dataset_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "stage3_same_forecast_max_abs_gaussian_loss_sum_delta": 9.094947017729282e-13,
+  "stage3_invariant_n_forecasts": 864,
+  "n_oos_months": 96,
+  "n_oos_days": 2011,
+  "methods_with_reference": 10,
+  "portfolio_config": {
+    "return_structure": "value-weighted FF25 hypothetical style portfolios, not directly-tradable ETFs",
+    "as_of": "previous observed month-end; no in-month future in covariance or weight decision",
+    "weight_drift": "daily post-return buy-and-hold drift; rebalanced monthly; cap enforced at decision day only",
+    "turnover": "0.5 sum absolute(target - prev weights after last month's return)",
+    "transaction_cost": "2 * one_way_turnover * 10bp; initial equal-weight funding; 0/10/25 bp scenarios; first day deduction",
+    "primary_cost_bps_per_dollar_each_side": 10.0,
+    "asset_cap": 0.15,
+    "reproducible_seed": "all deterministic apart from separate block bootstrap"
+  },
+  "ci_design": {
+    "bootstrap": "calendar circular moving-block bootstrap of PAIRED monthly loss totals; day-weighted aggregation",
+    "block_months_main": 6,
+    "block_months_sensitivity": [
+      3,
+      12
+    ],
+    "n_replicates": 5000,
+    "seed_base": 20261107,
+    "null_p_values": "NOT calculated; percentile CI and bootstrap sign proportions are descriptive",
+    "inferential_status": "EXPLORATORY because Stage3 test outcomes inspected before Stage4",
+    "multiple_comparisons": "not familywise adjusted, avoid significant-superiority claims"
+  },
+  "economic_design": "hypothetical investable proxy; 25 FF portfolios not actual frictionless assets",
+  "rolling_design": "exploratory annual recalibration 3-year trailing validation, k grid (2,3,5,8), only plain PCA"
+}

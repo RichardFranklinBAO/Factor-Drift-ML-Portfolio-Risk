@@ -1,0 +1,11 @@
+{
+  "status": "PASS_SYNTHETIC_PRE_SCORE",
+  "n_flagged_matrices": 2,
+  "n_synthetic_vectors": 20,
+  "max_relative_error_vs_known": 5.719562821469416e-16,
+  "max_relative_error_vs_alternative_solver": 5.593550201447516e-16,
+  "max_logdet_abs_delta": 1.1368683772161603e-13,
+  "inputs_verified": 14,
+  "protocol_sha256": "2b53d8a313760c7f1a9b636158731fc79a140a683a445b1c7e6b0eda10c10aef",
+  "realized_evaluation_outcomes_read": false
+}

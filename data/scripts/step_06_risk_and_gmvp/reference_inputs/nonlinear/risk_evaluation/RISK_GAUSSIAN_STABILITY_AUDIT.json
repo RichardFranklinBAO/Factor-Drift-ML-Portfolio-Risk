@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "models": 14,
+  "months": 96,
+  "days": 2011,
+  "full_daily_scores": 28154,
+  "max_relative_independent_cho_solve_discrepancy": 4.663396558480331e-14,
+  "max_absolute_independent_cho_solve_discrepancy": 5.960464477539063e-08,
+  "original_model_score_reconciliation": [
+    {
+      "model": "LedoitWolf-250",
+      "max_month_abs_score_delta": 2.7284841053187847e-12
+    },
+    {
+      "model": "LH1500-EWMA40",
+      "max_month_abs_score_delta": 1.8189894035458565e-12
+    }
+  ],
+  "floor_event_months_preserved": [
+    "2020-06",
+    "2023-04"
+  ],
+  "score_evaluation_uses_explicit_inverse": false,
+  "score_finite": true
+}

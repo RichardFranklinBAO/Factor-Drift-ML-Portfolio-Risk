@@ -1,0 +1,91 @@
+{
+  "linear_models_protocol_version": "1.0-locked-before-validation",
+  "approved_stage": "LINEAR only",
+  "data_source": "outputs/nonlinear/tables/FEATURE_ML_PANEL.csv",
+  "data_source_sha256": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2",
+  "validation_period": [
+    "2012-01",
+    "2017-12"
+  ],
+  "development_start": "2000-01",
+  "initial_train_end": "2011-12",
+  "refit_cadence": "annual January expanding window, use labels completed on or before preceding December month-end",
+  "fixed_baselines": {
+    "Persistence": "previous completed calendar-month target variance per portfolio",
+    "Rolling250": "own_sq_mean_250",
+    "EWMA40": "own_ewma_sq_hl40"
+  },
+  "har_predictors": [
+    "own_sq_mean_20",
+    "own_sq_mean_60",
+    "own_sq_mean_250"
+  ],
+  "full_A_predictors": [
+    "own_sq_mean_20",
+    "own_sq_mean_60",
+    "own_sq_mean_250",
+    "own_ewma_sq_hl40",
+    "own_downside_sq_mean_60",
+    "own_prev_month_simple_return",
+    "market_ew_sq_mean_20",
+    "market_ew_sq_mean_60",
+    "size_bucket",
+    "bm_bucket"
+  ],
+  "estimated": {
+    "HAR_OLS": {
+      "predictors": "har",
+      "library": "sklearn.linear_model.LinearRegression",
+      "scaler": "StandardScaler(with_mean=True,with_std=True)",
+      "fit_intercept": true
+    },
+    "HAR_Ridge": {
+      "predictors": "har",
+      "library": "sklearn.linear_model.Ridge",
+      "alpha_grid": [
+        0.1,
+        1,
+        10
+      ],
+      "scaler": "StandardScaler(with_mean=True,with_std=True)",
+      "fit_intercept": true,
+      "solver": "svd"
+    },
+    "Ridge_FullA": {
+      "predictors": "full_A",
+      "library": "sklearn.linear_model.Ridge",
+      "alpha_grid": [
+        0.1,
+        1,
+        10
+      ],
+      "scaler": "StandardScaler(with_mean=True,with_std=True)",
+      "fit_intercept": true,
+      "solver": "svd"
+    }
+  },
+  "target": "target_variance on original decimal daily simple-return squared scale; do not transform, center or clip observed labels",
+  "prediction_floor": 1e-10,
+  "floor_application": "post-prediction all models and alphas; log n_negative_or_nonpositive and n_clipped per candidate, training year and month; nonfinite => fail",
+  "selection": "lowest equal-month-weighted portfolio-mean QLIKE, separate HAR_Ridge and Ridge_FullA, grid 0.1,1,10; no other metric used",
+  "loss": "log(forecast_var)+observed_var/forecast_var (one per portfolio-month), average 25 portfolios within month, then average months",
+  "secondary_metrics": [
+    "mean_abs_error_on_variance",
+    "mean_sq_error_on_variance"
+  ],
+  "prohibited": [
+    "B predictors",
+    "2018-2025 scoring",
+    "2026 target outcomes",
+    "RF",
+    "HistGradientBoosting",
+    "XGBoost",
+    "SHAP",
+    "GMVP",
+    "manuscript rewrite",
+    "GitHub push"
+  ],
+  "scikit_learn_version": "1.8.0 expected; actual version recorded at runtime",
+  "clip_intercept": false,
+  "precommitted_seed": 20261108
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "dataset_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "oos_months": 96,
+  "daily_obs_each_method": 2011,
+  "model_strategy_count": 10,
+  "frozen_stage3_model_count": 9,
+  "economic_monthly_rows": 960,
+  "daily_rows": 20110,
+  "modified_future_start": "2020-03-02",
+  "forecast_asof": "2020-02-28",
+  "max_future_perturbation_sigma_delta": 0.0,
+  "max_future_perturbation_gmvp_weight_delta": 0.0,
+  "turnover_cost_reconciles": true,
+  "friction_cost_ordering": true,
+  "bootstrap_blocks": [
+    3,
+    6,
+    12
+  ],
+  "unit_test_run_separately": true
+}

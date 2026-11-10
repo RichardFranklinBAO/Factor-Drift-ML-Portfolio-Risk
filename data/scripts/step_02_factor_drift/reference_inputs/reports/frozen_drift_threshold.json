@@ -1,0 +1,14 @@
+{
+  "distance_threshold": 1.540536919622414,
+  "normalized_threshold": 0.4871605485586569,
+  "quantile": 0.95,
+  "calibration_period": "2012-01 to 2017-12",
+  "calibration_n_months": 72,
+  "method": "empirical validation quantile; NOT a statistical p-value",
+  "k": 5,
+  "n_assets": 25,
+  "lookahead_guard": "threshold does not use dates >=2018-01-01",
+  "note": "Large projector distance indicates a diagnostic warning, not identified structural loading drift.",
+  "zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "status": "DESCRIPTIVE FLAG ONLY; no formal significance test"
+}

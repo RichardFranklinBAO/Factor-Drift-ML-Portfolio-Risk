@@ -1,0 +1,4 @@
+period,first_date,last_date,n_trading_dates,n_portfolios,n_valid_portfolio_day_returns,n_missing_or_nonfinite_portfolio_day_returns,n_extreme_abs_return_gt_10pct,n_extreme_abs_return_gt_20pct
+development,2000-01-03,2011-12-30,3019,25,75475,0,72,0
+validation,2012-01-03,2017-12-29,1509,25,37725,0,0,0
+retrospective_evaluation,2018-01-02,2025-12-31,2011,25,50275,0,88,0

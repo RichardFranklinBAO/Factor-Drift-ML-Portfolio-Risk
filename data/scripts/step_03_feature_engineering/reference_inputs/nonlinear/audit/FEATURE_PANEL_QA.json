@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "official_source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_Daily_CSV.zip",
+  "official_zip_sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+  "source_parser": "src.data.load_french.parse_official_zip",
+  "return_units": "decimal simple daily returns; target unit squared decimal daily returns",
+  "target_definition": "mean of the next complete calendar month daily return squares",
+  "label_availability_convention": "after last observed target-month close; actual official data release/vintage unknown",
+  "source_publication_vintage_verified": false,
+  "label_floor_used": false,
+  "future_prediction_floor_approved_for_LINEAR": 1e-10,
+  "earliest_supervised_target": "2000-01",
+  "last_supervised_target": "2025-12",
+  "n_months": 312,
+  "n_portfolio_months": 7800,
+  "n_portfolios": 25,
+  "warmup_1994_1999_as_features_only": true,
+  "no_2026_outcomes_generated": true,
+  "A_predictors": [
+    "own_sq_mean_20",
+    "own_sq_mean_60",
+    "own_sq_mean_250",
+    "own_ewma_sq_hl40",
+    "own_downside_sq_mean_60",
+    "own_prev_month_simple_return",
+    "market_ew_sq_mean_20",
+    "market_ew_sq_mean_60",
+    "size_bucket",
+    "bm_bucket"
+  ],
+  "B_predictors": [
+    "own_sq_mean_20",
+    "own_sq_mean_60",
+    "own_sq_mean_250",
+    "own_ewma_sq_hl40",
+    "own_downside_sq_mean_60",
+    "own_prev_month_simple_return",
+    "market_ew_sq_mean_20",
+    "market_ew_sq_mean_60",
+    "size_bucket",
+    "bm_bucket",
+    "pca_projector_distance",
+    "pca_short_eigengap_ratio"
+  ],
+  "by_split": {
+    "development": {
+      "months": 144,
+      "rows": 3600
+    },
+    "historical_exploratory": {
+      "months": 96,
+      "rows": 2400
+    },
+    "validation": {
+      "months": 72,
+      "rows": 1800
+    }
+  },
+  "frozen_PCA_comparison": {
+    "overlapping_months": 240,
+    "first": "2006-01",
+    "last": "2025-12",
+    "max_abs_projector_distance_diff": 2.220446049250313e-16,
+    "max_abs_short_eigengap_ratio_diff": 9.80118763926896e-17,
+    "comparison_tolerance_distance": 1e-09,
+    "comparison_tolerance_gap": 1e-11,
+    "comparison_source": "outputs/tables/factor_drift_monthly.csv"
+  },
+  "target_min": 9.54894736842105e-06,
+  "target_median": 0.00012239856107660452,
+  "target_max": 0.007021736363636364,
+  "distance_min": 0.4299861675285013,
+  "distance_max": 1.9863970425153974,
+  "eigengap_min": 4.655811260601445e-05,
+  "eigengap_max": 0.009927943040157422,
+  "file_sha256": {
+    "FEATURE_ML_PANEL.csv": "226273727b3005fa5d63a49a7a3f350cb296f1279f6d2bdb3e634a05375c5ba2",
+    "FEATURE_FEATURES_A.csv": "e81d6c06f5ae16434170f074024e8a95f8074c904bc315c5acbfcb47ae32aabd",
+    "FEATURE_FEATURES_B.csv": "0593cf8b112fe033c7bbbae771a86cc942f07def1c28c08d1b233b6c1930d7e0",
+    "FEATURE_SPLIT_METADATA.csv": "c23ffbf954b840719b82629cf49a1aafd1dc9db7d908ffa59f676ae75b7f516f"
+  }
+}

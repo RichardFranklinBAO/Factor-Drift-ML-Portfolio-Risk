@@ -1,0 +1,5 @@
+model,n_contribution_records,max_abs_additivity_error,n_original_tolerance_failures
+RF-A,8250,1.1530425919614729e-11,0
+RF-B,9900,1.7502866994298372e-11,0
+XGB-A,24000,1.0354597179684788e-09,5320
+XGB-B,28800,1.4827037375653163e-09,5760

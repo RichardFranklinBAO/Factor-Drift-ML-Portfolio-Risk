@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "identical_output_files": {
+    "forecasts/LINEAR_VALIDATION_ALL_CANDIDATES.csv": true,
+    "tables/LINEAR_VALIDATION_MONTHLY_SCORES.csv": true,
+    "tables/LINEAR_VALIDATION_CANDIDATE_SCORES.csv": true,
+    "tables/LINEAR_SELECTED_PARAMETERS.csv": true
+  },
+  "refit_time_log_nondeterministic_by_design": true
+}
