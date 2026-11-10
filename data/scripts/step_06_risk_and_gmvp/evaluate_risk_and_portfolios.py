@@ -239,7 +239,7 @@ def make_mac_results_draft(out, flags, comparison):
     gmvp = pd.read_csv(out/'RISK_GMVP_COST_SENSITIVITY.csv')
     gmvp = gmvp.loc[gmvp.total_cost_bps_per_side.eq(10)].copy()
     lines = [
-        # Portfolio risk forecasting — exploratory research results, '',
+        '# Portfolio risk forecasting — exploratory research results', '',
         '## Study scope', '',
         'FF25 2018–2025 is a retrospectively inspected evaluation period (96 months, 2,011 days).',
         'All risk models and selected hyperparameters follow the documented validation protocol.',
