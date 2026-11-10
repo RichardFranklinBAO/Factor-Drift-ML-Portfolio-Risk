@@ -20,7 +20,7 @@ def materialize_private_workspace(workspace:Path,repo_root:Path)->None:
     workspace=Path(workspace).resolve();repo_root=Path(repo_root).resolve()
     code_dir=repo_root/'data'
     if workspace==code_dir or code_dir in workspace.parents:
-        raise RuntimeError('Refusing to stage generated legacy paths inside the Git repository')
+        raise RuntimeError('Refusing to stage generated runtime paths inside the Git repository')
     manifest=json.loads((code_dir/'scripts/pipeline/_workspace_inputs.json').read_text())
     for legacy_path,payload_path in manifest['file_mapping'].items():
         if payload_path.startswith('../paper/'):
@@ -34,7 +34,7 @@ def materialize_private_workspace(workspace:Path,repo_root:Path)->None:
         shutil.copy2(src,dst)
         if hashlib.sha256(src.read_bytes()).digest()!=hashlib.sha256(dst.read_bytes()).digest():
             raise RuntimeError('Failed to stage trusted model file '+legacy_path)
-    # Empty paths expected by legacy research scripts (safe to create in workspace).
+    # Create empty output folders required by the staged research modules.
     for name in ('outputs/tables','outputs/nonlinear/figures','outputs/nonlinear/tables',
                  'outputs/nonlinear/forecasts','outputs/nonlinear/risk_evaluation',
                  'outputs/nonlinear/explainability','data/raw'):
