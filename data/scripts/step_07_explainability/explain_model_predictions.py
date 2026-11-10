@@ -80,7 +80,7 @@ def validate_input(root,source,forecastingreport,risk_evaluationzip):
     req(len(inventory)==69 and all((root/rel).is_file() and digest(root/rel)==sha for rel,sha in inventory.items()),
         '69 tracked code/config hashes not intact')
     # Load the FORECAST audit BEFORE referencing its approved Mac panel SHA256.
-    # The previous runner read `forecasting` before assignment and aborted Step 07.
+    # Read and validate forecast inputs before using their identifiers.
     forecasting=read_json(forecastingreport)
     p=root/'outputs/nonlinear/tables/FEATURE_ML_PANEL.csv'
     req(p.is_file() and digest(p)==forecasting['forecasting_summary']['panel_sha256'],'Unaudited Mac FEATURE source panel')
@@ -141,7 +141,7 @@ def run_chunk(work,source,out,years,log,root):
                PYTHONHASHSEED='0',PYTHONDONTWRITEBYTECODE='1',
                PYTHONPATH=str(root)+os.pathsep+env.get('PYTHONPATH',''))
     with log.open('a',encoding='utf-8') as f:
-        f.write('\n=== Original EXPLAIN model / SHAP code, years '+str(years)+' ===\n');f.flush()
+        f.write('\n=== Explanation model / SHAP computation, years '+str(years)+' ===\n');f.flush()
         r=subprocess.run(cmd,cwd=work,env=env,stdout=f,stderr=subprocess.STDOUT,text=True)
         f.write('\nRETURN_CODE='+str(r.returncode)+'\n')
     req(r.returncode==0,'EXPLAIN model/SHAP replay failed for '+str(years)+'; see '+str(log))
@@ -180,7 +180,7 @@ def finish_mac(work,source,out,report_obj):
     req(np.isfinite(shap.shap_value.to_numpy(float)).all(), 'EXPLAIN SHAP has nonfinite contributions')
     req(int(shap.loc[shap.model.eq('XGB-A')].groupby(['target_month','portfolio_id']).was_clipped.first().sum())==4,
         'EXPLAIN Mac XGB-A four flagged assets not preserved')
-    # Map actual RISK month accounting, not the obsolete two-month Linux story.
+    # Include every observed event month in the current risk evaluation.
     predictions=pd.read_csv(work/'outputs/nonlinear/forecasts/FORECAST_MARGINAL_FORECASTS_2018_2025.csv')
     cases=predictions.loc[predictions.was_clipped.astype(bool)].copy()
     req(len(cases)==7,'Mac EXPLAIN floor-event list incomplete')
@@ -218,7 +218,7 @@ def finish_mac(work,source,out,report_obj):
     yearly.to_csv(out/'EXPLAIN_MAC_SHAP_YEARLY_GLOBAL.csv',index=False,float_format='%.17g')
     gm.to_csv(out/'EXPLAIN_MAC_SHAP_ADDITIVITY.csv',index=False,float_format='%.17g')
     # Realize the original EXPLAIN two-case 25D spectral accounting for each of the
-    # THREE actual Mac event months. No change to original Gaussian math.
+    # three observed event months, with the same Gaussian-score definition.
     returns=source_returns(source)
     fore=work/'outputs/nonlinear/forecasts'
     cov=np.load(fore/'FORECAST_COVARIANCE_MATRICES_2018_2025.npy')
@@ -347,7 +347,7 @@ def main():
                  *(f'outputs/nonlinear/risk_evaluation/{name}' for name in RISK_NAMES)]
         write_json(work/'mac_explainability_input_gate.json',{'source':SOURCE_SHA,
              'sha256':{rel:digest(work/rel) for rel in guarded},
-             'scope':'Mac-specific SHA input identity, no original Linux bytewise claim'})
+             'scope':'Source-bound explanation and numerical consistency checks'})
         log.parent.mkdir(parents=True,exist_ok=True)
         log.write_text('EXPLAIN Mac private replay; original EXPLAIN fitted models + TreeSHAP source unchanged.\n'
             'The Linux-frozen bytewise gate is replaced only in memory with checked Mac artifact identities.\n'
