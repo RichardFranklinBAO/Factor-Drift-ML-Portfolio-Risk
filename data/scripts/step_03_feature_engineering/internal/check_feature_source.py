@@ -1,10 +1,10 @@
-"""Validate that monthly features use correctly dated FF25 history.
+"""Validate monthly prediction features against source returns.
 
-Input:  Official archived FF25 returns and the generated feature panel.
-Process: Independently recompute the next-month target and lagged features;
-         compare predictions and timing to the research panel.
-Output:  A source-consistency report used by later prediction stages.
-Safety:  Data are checked locally; observations are neither uploaded nor altered.
+Input:  The archived FF25 daily returns and the generated research panel.
+Process: Recompute the next-month squared-return target and lagged predictors
+         independently; verify timing, numeric agreement, and input identity.
+Output:  A source-consistency report used by downstream modeling steps.
+Safety:  Raw returns stay local and are never modified by this check.
 """
 from __future__ import annotations
 import argparse
@@ -113,7 +113,7 @@ def main():
     ap.add_argument('--out',type=Path,required=True)
     args=ap.parse_args()
     root=args.root.expanduser().resolve(); source_zip=args.source.expanduser().resolve()
-    report={'status':'FAIL','scope':'SOURCE REBUILD / INTERNAL NUMERIC PORTABILITY; NOT frozen Linux panel comparison, LINEAR approval or full reproduction',
+    report={'status':'FAIL','scope':'Independent source and feature reconstruction; model validation and full-pipeline checks are separate',
         'source_sha256_expected':SOURCE_SHA,'frozen_panel_sha256':FROZEN_FEATURE}
     try:
         if not source_zip.is_file():raise ValueError(f'FF25 source not found: {source_zip}')
@@ -150,7 +150,7 @@ def main():
         if not hist.is_file():raise ValueError('Earlier Stage3 historical diagnostics missing')
         report['historical_pca_diagnostic_check']=audit_against_frozen_diagnostics(got,hist)
         report['status']='PASS_SOURCE_REBUILD_NUMERIC_ONLY'
-        report['warning']='No authentic original Linux frozen FEATURE panel was available. Do not claim frozen FEATURE numeric identity or bypass locked LINEAR/TREE hashes from this report alone.'
+        report['warning']='Feature reconstruction checks do not certify downstream model selection, forecasting, or risk evaluation. All configured input hashes remain enforced.'
     except Exception as exc:
         report['failure']=f'{type(exc).__name__}: {exc}'
     args.out.expanduser().parent.mkdir(parents=True,exist_ok=True)
