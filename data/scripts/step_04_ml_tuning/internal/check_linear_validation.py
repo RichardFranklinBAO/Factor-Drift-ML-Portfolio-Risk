@@ -137,10 +137,10 @@ def main():
                 'validation_months':72,'selected_har_ridge_alpha':summary['selected_har_ridge_alpha'],
                 'selected_ridge_fulla_alpha':summary['selected_ridge_fulla_alpha'],
                 'linear_models_candidate_max_differences':errors, 'categorical_differences':count_diff,
-                'comparison':'Regenerated LINEAR validation scores vs committed frozen LINEAR scores; no 2018+ selection'}
+                'comparison':'Regenerated linear validation scores compared with fixed reference scores; evaluation-period outcomes were not used for model selection'}
         report['status'] = 'PASS_LINEAR_MAC_NUMERIC_DIAGNOSTIC_ONLY'
-        report['not_proven'] = ['Linux frozen FEATURE bytewise identity', 'TREE/FORECAST/RISK/EXPLAIN/REPORT numerical equivalence',
-                                'Paper full reproduction', 'Mac official full rebuild']
+        report['not_proven'] = ['Bytewise identity with separately archived feature-panel data', 'Downstream prediction, portfolio, and explanation results from this step alone',
+                                'Complete paper reproduction from this step alone', 'Untouched prospective validation']
     except Exception as exc:
         report['error'] = f'{type(exc).__name__}: {exc}'
     out.parent.mkdir(parents=True,exist_ok=True)
