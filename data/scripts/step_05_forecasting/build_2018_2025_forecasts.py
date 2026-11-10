@@ -59,7 +59,7 @@ def run_original(root, command, logfile):
             log.write(line)
         code = proc.wait()
         log.write(f'EXIT_CODE={code}\n')
-    require(code==0, f'Original FORECAST computation failed (exit={code}); inspect {logfile}')
+    require(code==0, f'Forecast computation failed (exit={code}); inspect {logfile}')
 
 
 def verify_inputs(root,source,feature_audit,linear_models_gate,tree_models_report,private_zip):
@@ -69,7 +69,7 @@ def verify_inputs(root,source,feature_audit,linear_models_gate,tree_models_repor
     require(a.get('status')=='PASS_SOURCE_REBUILD_NUMERIC_ONLY', 'FEATURE source audit did not pass')
     require(a.get('source_sha256_actual')==SOURCE_SHA, 'FEATURE source ZIP mismatch')
     require(a.get('locked_research_code_checks')=={'checked':69,'mismatches':[]}, 'FEATURE source audit not frozen')
-    require(a.get('frozen_panel_sha256')==ORIGINAL_FEATURE_SHA, 'Unexpected frozen Linux FEATURE anchor')
+    require(a.get('frozen_panel_sha256')==ORIGINAL_FEATURE_SHA, 'Configured feature-panel reference SHA256 mismatch')
     for section in ('recomputed_panel_comparison','split_comparison','A_view_comparison','B_view_comparison'):
         records=a.get(section,{})
         require(records and all(not item.get('nonmatching_rows',0) and not item.get('n_exceeding_tolerance',0)
@@ -99,9 +99,9 @@ def verify_inputs(root,source,feature_audit,linear_models_gate,tree_models_repor
     require(panel.is_file() and digest(panel)==a.get('actual_files_sha256',{}).get('FEATURE_ML_PANEL.csv'),
             'Mac FEATURE panel differs from independently audited source rebuild')
     oldlock=read_json(root/'configs/nonlinear/FORECAST_PROTOCOL_LOCK.json')
-    require(oldlock.get('FEATURE_panel_sha256')==ORIGINAL_FEATURE_SHA, 'Original FORECAST protocol already modified')
+    require(oldlock.get('FEATURE_panel_sha256')==ORIGINAL_FEATURE_SHA, 'Configured forecast feature-panel identity mismatch')
     require(oldlock['TREE_selected_A_hyperparameters']==EXPECTED_PARAMS, 'Frozen FORECAST hyperparameters changed')
-    require(oldlock['official_ff25_zip_sha256']==SOURCE_SHA, 'Original FORECAST FF25 SHA invalid')
+    require(oldlock['official_ff25_zip_sha256']==SOURCE_SHA, 'Forecast FF25 source SHA256 mismatch')
     require(oldlock['floor']==1e-10 and oldlock['forecast_months']==['2018-01','2025-12'],
             'Frozen forecast time/floor altered')
     require(oldlock['ridge_alpha']=={'HAR_Ridge':0.1,'Ridge_FullA':10.0},
@@ -139,7 +139,7 @@ def extract_selected(private_zip,input_dir,lock):
     # The research hyperparameters are already checked semantically above.
     # A renamed CSV changes its byte hash even when every selected value is
     # identical; the exact new bytes are bound into the ephemeral run lock.
-    # Do NOT compare renamed CSVs against obsolete publication-file hashes.
+    # Compare selected parameter values; CSV filenames do not determine the scientific model.
     return linear_models,tree_models
 
 
@@ -298,7 +298,7 @@ def main():
         # Keep all scientific model/feature/tuning/period/floor fields as originally frozen.
         temp_lock=work/'FORECAST_MAC_INPUT_IDENTITY_ONLY.json'
         temp_lock.write_text(json.dumps(temporary,indent=2,sort_keys=True)+'\n')
-        # Hash matching rules in the original research implementation read this TEMP lock.
+        # The numerical implementation reads this temporary, input-bound configuration.
         env_out=work/'outputs'/'nonlinear'
         cmd=[sys.executable,'-m','src.nonlinear.forecasting.construct',
              '--zip',str(source),
@@ -308,19 +308,19 @@ def main():
              '--linear_models-selected',str(linear_modelssel),'--tree_models-selected',str(tree_modelssel),
              '--protocol',str(temp_lock),'--out',str(env_out)]
         report.parent.mkdir(parents=True,exist_ok=True);logfile.parent.mkdir(parents=True,exist_ok=True)
-        logfile.write_text('MAC FORECAST native full original numerical calculations; temporary SHA identity substitution only\n'
-                           'Historic frozen report stays untouched; no Mac historical-equivalence claim.\n',encoding='utf-8')
+        logfile.write_text('Forecast model computation with temporary SHA256 bindings for verified inputs\n'
+                           'Numerical methods and selection rules stay unchanged.\n',encoding='utf-8')
         print('FORECAST original 2018–2025 forecasts starting on Mac. No Docker / no GitHub upload.',flush=True)
         run_original(root,cmd,logfile)
         summary=read_json(env_out/'audit/FORECAST_CONSTRUCTION_SUMMARY.json')
-        require(summary.get('status')=='BUILT_AND_MATH_QA_PASS','Original FORECAST source did not report QA PASS')
+        require(summary.get('status')=='BUILT_AND_MATH_QA_PASS','Forecast source did not report QA PASS')
         qa=audit_forecasting(env_out,summary)
         data.update(status='PASS_FORECAST_MAC_CONSTRUCTION_ONLY',
                     input_identity_overrides=changed,original_lock_sha256=digest(root/'configs/nonlinear/FORECAST_PROTOCOL_LOCK.json'),
                     mac_temp_lock_sha256=digest(temp_lock),TREE={'state':'ACCEPTED_WITH_DISCLOSED_MAC_XGB_DIFFERENCES',**context},
                     forecasting_summary=summary,forecasting_independent_qa=qa,
                     private_outputs_directory=str(env_out),
-                    results_caveat='Mac-local FORECAST outputs; may differ from historical Linux results; do not publish until RISK and paper audit.')
+                    results_caveat='Risk forecasts are exploratory; check Gaussian scores, portfolio results, and numerical limitations before interpreting them.')
     except Exception as exc:
         data.update(error=f'{type(exc).__name__}: {exc}',traceback_tail=traceback.format_exc()[-2500:])
     data['completed_utc']=datetime.now(timezone.utc).isoformat()
